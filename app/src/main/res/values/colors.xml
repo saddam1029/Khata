@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand -->
+    <color name="primary">#7A5568</color>
+    <color name="primary_dark">#5E3F4E</color>
+    <color name="primary_light">#A67C8C</color>
+    <color name="on_primary">#FFFFFF</color>
+
+    <color name="secondary">#D4A5A5</color>
+    <color name="secondary_container">#F5E6E6</color>
+    <color name="on_secondary_container">#6B4545</color>
+
+    <!-- Surfaces -->
+    <color name="background">#FAF7F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F3EEEA</color>
+    <color name="outline">#E0D9D5</color>
+    <color name="divider">#EDE7E3</color>
+
+    <!-- Text -->
+    <color name="text_primary">#2D2A2B</color>
+    <color name="text_secondary">#8B8589</color>
+    <color name="text_on_primary">#FFFFFF</color>
+    <color name="text_on_primary_muted">#F0E4E9</color>
+
+    <!-- Status -->
+    <color name="success">#5D9B7B</color>
+    <color name="success_container">#E8F5EE</color>
+    <color name="warning">#D4A05A</color>
+    <color name="warning_container">#FDF3E3</color>
+    <color name="error">#C26B6B</color>
+    <color name="error_container">#FCEAEA</color>
+
+    <!-- Icon chip backgrounds -->
+    <color name="chip_sales">#F3EAF0</color>
+    <color name="chip_received">#E8F5EE</color>
+    <color name="chip_pending">#FDF3E3</color>
+    <color name="chip_purchases">#F5E6E6</color>
+
+    <!-- Legacy / system -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="splash_background">#FAF7F5</color>
+    <color name="nav_unselected">#A39A9E</color>
+</resources>

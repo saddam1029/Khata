@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Soft circular badge -->
+    <path
+        android:fillColor="#F5E6E6"
+        android:pathData="M54,14c22.1,0 40,17.9 40,40s-17.9,40 -40,40 -40,-17.9 -40,-40 17.9,-40 40,-40z" />
+
+    <!-- Ledger book -->
+    <path
+        android:fillColor="#7A5568"
+        android:pathData="M36,34h28c2.2,0 4,1.8 4,4v36c0,2.2 -1.8,4 -4,4H36c-2.2,0 -4,-1.8 -4,-4V38c0,-2.2 1.8,-4 4,-4z" />
+    <path
+        android:fillColor="#A67C8C"
+        android:pathData="M64,34h8c2.2,0 4,1.8 4,4v36c0,2.2 -1.8,4 -4,4h-8V34z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,44h16v2.5H40zM40,52h16v2.5H40zM40,60h12v2.5H40z" />
+    <path
+        android:fillColor="#D4A5A5"
+        android:pathData="M68,44h2.5v28H68z" />
+</vector>
