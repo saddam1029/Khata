@@ -15,25 +15,48 @@
         android:paddingHorizontal="@dimen/_16sdp"
         android:paddingTop="@dimen/_8sdp">
 
-        <TextView
-            android:id="@+id/tv_buy_title"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_8sdp"
-            android:fontFamily="sans-serif-medium"
-            android:text="@string/buy_title"
-            android:textColor="@color/primary"
-            android:textSize="@dimen/_22ssp"
-            android:textStyle="bold" />
+            android:layout_marginTop="@dimen/_8sdp">
 
-        <TextView
-            android:id="@+id/tv_buy_subtitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_2sdp"
-            android:text="@string/buy_subtitle"
-            android:textColor="@color/text_secondary"
-            android:textSize="@dimen/_12ssp" />
+            <TextView
+                android:id="@+id/tv_buy_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/buy_title"
+                android:textColor="@color/primary"
+                android:textSize="@dimen/_22ssp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@+id/btn_export_purchases_pdf"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_buy_subtitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:text="@string/buy_subtitle"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/_12ssp"
+                app:layout_constraintEnd_toStartOf="@+id/btn_export_purchases_pdf"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_buy_title" />
+
+            <ImageButton
+                android:id="@+id/btn_export_purchases_pdf"
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_40sdp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_pdf"
+                android:padding="@dimen/_8sdp"
+                android:src="@drawable/ic_pdf"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <FrameLayout
             android:layout_width="match_parent"

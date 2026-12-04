@@ -59,7 +59,7 @@ class SaleFormViewModel(
         }
         viewModelScope.launch {
             val sale = getSale(saleId)
-            if (sale == null) {
+            if (sale == null || sale.isDeleted) {
                 _events.emit(SaleFormEvent.Error("Sale not found"))
                 return@launch
             }

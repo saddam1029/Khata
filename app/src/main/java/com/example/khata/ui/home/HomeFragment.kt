@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.khata.R
 import com.example.khata.presentation.common.khataFactory
 import com.example.khata.presentation.home.HomeViewModel
+import com.example.khata.ui.account.AccountActivity
 import com.example.khata.util.MoneyFormat
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import kotlinx.coroutines.launch
@@ -47,7 +48,9 @@ class HomeFragment : Fragment() {
         recycler.layoutManager = LinearLayoutManager(requireContext())
         recycler.adapter = recentAdapter
 
-        view.findViewById<View>(R.id.btn_profile).setOnClickListener { }
+        view.findViewById<View>(R.id.btn_profile).setOnClickListener {
+            startActivity(AccountActivity.createIntent(requireContext()))
+        }
         view.findViewById<View>(R.id.tv_view_all).setOnClickListener {
             requireActivity().findViewById<BottomNavigationView>(R.id.bottom_navigation)
                 .selectedItemId = R.id.nav_history

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Khata</string>
+    <string name="app_name">کھاتہ</string>
     <string name="app_tagline">Your Business, Your Records</string>
     <string name="home_subtitle">Manage your business</string>
 
@@ -22,17 +22,6 @@
     <string name="status_clear">Clear</string>
     <string name="no_recent_sales">No recent sales yet</string>
 
-    <!-- Sample recent sales (legacy placeholders) -->
-    <string name="sample_customer_1">Ayesha Khan</string>
-    <string name="sample_customer_2">Sara Ahmed</string>
-    <string name="sample_customer_3">Fatima Noor</string>
-    <string name="sample_date_1">03 Dec 2026</string>
-    <string name="sample_date_2">02 Dec 2026</string>
-    <string name="sample_date_3">01 Dec 2026</string>
-    <string name="sample_sale_amount_1">Rs. 12,500</string>
-    <string name="sample_sale_amount_2">Rs. 8,200</string>
-    <string name="sample_sale_amount_3">Rs. 15,000</string>
-
     <!-- Bottom navigation -->
     <string name="nav_home">Home</string>
     <string name="nav_sell">Sell</string>
@@ -50,12 +39,17 @@
     <string name="tab_pending_count">Pending (%1$d)</string>
     <string name="tab_clear_count">Clear (%1$d)</string>
     <string name="label_selling_price">Selling Price</string>
+    <string name="label_selling_price_hint">Selling Price – Kitne ka becha?</string>
     <string name="label_received">Received</string>
+    <string name="label_received_hint">Received Amount – Kitne wapas liye?</string>
     <string name="label_remaining">Remaining</string>
+    <string name="label_remaining_hint">Remaining Amount – Kitne baqi hain?</string>
     <string name="label_profit">Profit</string>
     <string name="label_total_cost">Total Cost</string>
+    <string name="label_total_cost_hint">Total Cost – Kitne ka liya?</string>
     <string name="label_customer_name">Customer Name</string>
     <string name="label_items_description">Clothes / Items Description</string>
+    <string name="label_kapray_detail">Kapray ki detail</string>
     <string name="save_sale">Save Sale</string>
     <string name="cancel">Cancel</string>
     <string name="empty_pending_sales">No pending sales</string>
@@ -65,16 +59,33 @@
     <string name="action_mark_done">Mark as Done</string>
     <string name="action_delete">Delete</string>
     <string name="action_view_details">View Details</string>
+    <string name="action_share">Share</string>
+    <string name="action_edit_sale">Edit Sale</string>
     <string name="delete_sale_title">Delete sale?</string>
-    <string name="delete_sale_message">This sale record will be removed from Sell and History.</string>
+    <string name="delete_sale_message">This sale will move to Deleted Items for 30 days. You can recover it later.</string>
     <string name="sale_details_title">Sale Details</string>
-    <string name="calculated_remaining">Remaining Amount</string>
-    <string name="calculated_profit">Profit</string>
+    <string name="customer_information">Customer Information</string>
+    <string name="payment_summary">Payment Summary</string>
+    <string name="record_status">Record Status</string>
+    <string name="sale_date">Sale Date</string>
+    <string name="calculated_remaining">Remaining Amount – Kitne baqi hain?</string>
+    <string name="calculated_profit">Total Profit</string>
     <string name="error_required">Required</string>
     <string name="error_invalid_amount">Enter a valid amount</string>
     <string name="error_received_exceeds">Received cannot exceed selling price</string>
     <string name="sale_saved">Sale saved</string>
     <string name="purchase_saved">Purchase saved</string>
+    <string name="share_sale">Share sale</string>
+    <string name="cd_pdf">Export PDF</string>
+    <string name="pdf_ready">PDF ready</string>
+    <string name="pdf_failed">Could not create PDF</string>
+    <string name="share_pdf">Share PDF</string>
+    <string name="save_pdf">Save PDF</string>
+    <string name="pdf_export_title">Export PDF</string>
+    <string name="pdf_export_message">Save the report to your device or share it with another app.</string>
+    <string name="pdf_saved_downloads">PDF saved to Downloads</string>
+    <string name="pdf_empty_sales">No sales to export</string>
+    <string name="pdf_empty_purchases">No purchases to export</string>
 
     <!-- Buy -->
     <string name="buy_title">Buy</string>
@@ -95,7 +106,7 @@
     <string name="save_purchase">Save Purchase</string>
     <string name="purchase_items">Purchase Items</string>
     <string name="delete_purchase_title">Delete purchase?</string>
-    <string name="delete_purchase_message">This purchase will be removed from Buy and History.</string>
+    <string name="delete_purchase_message">This purchase will move to Deleted Items for 30 days. You can recover it later.</string>
     <string name="purchase_details_title">Purchase Details</string>
     <string name="error_add_at_least_one_item">Add at least one item</string>
     <string name="error_invalid_quantity">Enter a valid quantity</string>
@@ -119,6 +130,32 @@
     <string name="type_sale">Sale</string>
     <string name="type_purchase">Purchase</string>
 
+    <!-- Account -->
+    <string name="account_title">Account</string>
+    <string name="account_subtitle">Manage preferences and recovery</string>
+    <string name="account_placeholder_info">Business account settings</string>
+    <string name="menu_language">Language</string>
+    <string name="menu_deleted_items">Deleted Items</string>
+    <string name="menu_add_account">Add Account</string>
+    <string name="language_title">Language</string>
+    <string name="language_current">Current: English</string>
+    <string name="language_option_english">English</string>
+    <string name="language_option_urdu">Urdu (coming soon)</string>
+    <string name="language_placeholder_note">Language switching will be available in a future update.</string>
+    <string name="add_google_account">Add Google Account</string>
+    <string name="coming_soon">This feature is coming soon.</string>
+
+    <!-- Deleted items -->
+    <string name="deleted_items_title">Deleted Items</string>
+    <string name="deleted_items_info">Deleted items can be recovered within 30 days. After 30 days, they will be permanently deleted.</string>
+    <string name="empty_deleted_items">No deleted items</string>
+    <string name="deleted_item_dialog_title">Deleted Item</string>
+    <string name="deleted_item_dialog_message">Do you want to recover this item?</string>
+    <string name="recover">Recover</string>
+    <string name="item_recovered">Item recovered</string>
+    <string name="days_remaining">%1$d days left</string>
+    <string name="deleted_on">Deleted: %1$s</string>
+
     <!-- Common -->
     <string name="delete">Delete</string>
     <string name="close">Close</string>
@@ -128,9 +165,10 @@
     <string name="cd_add">Add</string>
     <string name="cd_back">Back</string>
     <string name="cd_date_filter">Date filter</string>
+    <string name="cd_share">Share</string>
 
     <!-- Content descriptions -->
-    <string name="cd_app_logo">Khata app logo</string>
+    <string name="cd_app_logo">کھاتہ app logo</string>
     <string name="cd_profile">Profile and settings</string>
     <string name="cd_profit">Profit</string>
     <string name="cd_sales">Sales</string>

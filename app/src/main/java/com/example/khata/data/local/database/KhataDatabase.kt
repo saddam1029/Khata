@@ -13,13 +13,14 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.util.Calendar
+
 @Database(
     entities = [
         SaleEntity::class,
         PurchaseEntity::class,
         PurchaseItemEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 abstract class KhataDatabase : RoomDatabase() {
@@ -40,7 +41,7 @@ abstract class KhataDatabase : RoomDatabase() {
 
         private fun build(context: Context): KhataDatabase {
             return Room.databaseBuilder(context, KhataDatabase::class.java, DB_NAME)
-                // Future schema changes must add Migration objects here — no destructive fallback.
+                .addMigrations(Migrations.MIGRATION_1_2)
                 .build()
         }
 
@@ -64,8 +65,7 @@ abstract class KhataDatabase : RoomDatabase() {
                     remainingAmount = 3_000L,
                     profit = 3_000L,
                     createdAt = daysAgo(1),
-                    updatedAt = now,
-                    isManuallyCompleted = false
+                    updatedAt = now
                 )
             )
             database.saleDao().insert(
@@ -78,8 +78,7 @@ abstract class KhataDatabase : RoomDatabase() {
                     remainingAmount = 0L,
                     profit = 4_000L,
                     createdAt = daysAgo(2),
-                    updatedAt = now,
-                    isManuallyCompleted = false
+                    updatedAt = now
                 )
             )
             database.saleDao().insert(
@@ -92,8 +91,7 @@ abstract class KhataDatabase : RoomDatabase() {
                     remainingAmount = 4_000L,
                     profit = 2_000L,
                     createdAt = daysAgo(3),
-                    updatedAt = now,
-                    isManuallyCompleted = false
+                    updatedAt = now
                 )
             )
 
@@ -106,13 +104,13 @@ abstract class KhataDatabase : RoomDatabase() {
             )
             database.purchaseDao().insertItems(
                 listOf(
-                    PurchaseItemEntity(
+                    com.example.khata.data.local.entity.PurchaseItemEntity(
                         purchaseId = purchase1Id,
                         name = "Khaddad Suit",
                         quantity = 10,
                         totalPrice = 23_000L
                     ),
-                    PurchaseItemEntity(
+                    com.example.khata.data.local.entity.PurchaseItemEntity(
                         purchaseId = purchase1Id,
                         name = "Lawn",
                         quantity = 5,
@@ -130,7 +128,7 @@ abstract class KhataDatabase : RoomDatabase() {
             )
             database.purchaseDao().insertItems(
                 listOf(
-                    PurchaseItemEntity(
+                    com.example.khata.data.local.entity.PurchaseItemEntity(
                         purchaseId = purchase2Id,
                         name = "Cotton",
                         quantity = 8,

@@ -6,7 +6,9 @@ import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageButton
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -22,12 +24,14 @@ import com.example.khata.R
 import com.example.khata.domain.model.Sale
 import com.example.khata.presentation.common.khataFactory
 import com.example.khata.presentation.sell.SellViewModel
-import com.example.khata.util.DateFormatUtils
-import com.example.khata.util.MoneyFormat
+import com.example.khata.util.PdfExportHelper
+import com.example.khata.util.PdfReportGenerator
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.textfield.TextInputEditText
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class SellFragment : Fragment(), SaleAdapter.Listener {
 
@@ -35,6 +39,7 @@ class SellFragment : Fragment(), SaleAdapter.Listener {
     private lateinit var adapter: SaleAdapter
     private lateinit var tabLayout: TabLayout
     private lateinit var emptyView: TextView
+    private var allSales: List<Sale> = emptyList()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -84,9 +89,14 @@ class SellFragment : Fragment(), SaleAdapter.Listener {
             startActivity(SaleFormActivity.createIntent(requireContext()))
         }
 
+        view.findViewById<ImageButton>(R.id.btn_export_sales_pdf).setOnClickListener {
+            exportSalesPdf()
+        }
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect { state ->
+                    allSales = state.pendingSales + state.clearSales
                     tabLayout.getTabAt(0)?.text =
                         getString(R.string.tab_pending_count, state.pendingCount)
                     tabLayout.getTabAt(1)?.text =
@@ -99,6 +109,29 @@ class SellFragment : Fragment(), SaleAdapter.Listener {
                         else -> getString(R.string.empty_clear_sales)
                     }
                 }
+            }
+        }
+    }
+
+    private fun exportSalesPdf() {
+        if (allSales.isEmpty()) {
+            Toast.makeText(requireContext(), R.string.pdf_empty_sales, Toast.LENGTH_SHORT).show()
+            return
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val appName = getString(R.string.app_name)
+                val sales = allSales
+                val pdf = withContext(Dispatchers.IO) {
+                    PdfReportGenerator.createSalesReport(requireContext(), appName, sales)
+                }
+                PdfExportHelper.showSaveOrShareDialog(
+                    requireContext(),
+                    pdf,
+                    "khata_sales_${System.currentTimeMillis()}.pdf"
+                )
+            } catch (_: Exception) {
+                Toast.makeText(requireContext(), R.string.pdf_failed, Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -120,37 +153,11 @@ class SellFragment : Fragment(), SaleAdapter.Listener {
             .show()
     }
 
-    override fun onViewDetails(sale: Sale) = showDetails(sale)
+    override fun onViewDetails(sale: Sale) {
+        startActivity(SaleDetailsActivity.createIntent(requireContext(), sale.id))
+    }
 
-    override fun onItemClick(sale: Sale) = showDetails(sale)
-
-    private fun showDetails(sale: Sale) {
-        val dialogView = layoutInflater.inflate(R.layout.dialog_sale_details, null)
-        dialogView.findViewById<TextView>(R.id.tv_detail_customer).text = sale.customerName
-        dialogView.findViewById<TextView>(R.id.tv_detail_date).text =
-            DateFormatUtils.format(sale.createdAt)
-        dialogView.findViewById<TextView>(R.id.tv_detail_items).text = sale.itemsDescription
-        dialogView.findViewById<TextView>(R.id.tv_detail_amounts).text = buildString {
-            appendLine("${getString(R.string.label_total_cost)}: ${MoneyFormat.rs(sale.totalCost)}")
-            appendLine("${getString(R.string.label_selling_price)}: ${MoneyFormat.rs(sale.sellingPrice)}")
-            appendLine("${getString(R.string.label_received)}: ${MoneyFormat.rs(sale.receivedAmount)}")
-            appendLine("${getString(R.string.label_remaining)}: ${MoneyFormat.rs(sale.remainingAmount)}")
-            append("${getString(R.string.label_profit)}: ${MoneyFormat.rs(sale.profit)}")
-        }
-        val status = dialogView.findViewById<TextView>(R.id.tv_detail_status)
-        if (sale.isPending) {
-            status.text = getString(R.string.status_pending)
-            status.setBackgroundResource(R.drawable.bg_status_pending)
-            status.setTextColor(requireContext().getColor(R.color.warning))
-        } else {
-            status.text = getString(R.string.status_clear)
-            status.setBackgroundResource(R.drawable.bg_status_clear)
-            status.setTextColor(requireContext().getColor(R.color.success))
-        }
-        AlertDialog.Builder(requireContext())
-            .setTitle(R.string.sale_details_title)
-            .setView(dialogView)
-            .setPositiveButton(R.string.close, null)
-            .show()
+    override fun onItemClick(sale: Sale) {
+        startActivity(SaleDetailsActivity.createIntent(requireContext(), sale.id))
     }
 }

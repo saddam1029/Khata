@@ -11,13 +11,14 @@ data class Sale(
     val profit: Long,
     val createdAt: Long,
     val updatedAt: Long,
-    val isManuallyCompleted: Boolean = false
+    val isManuallyCompleted: Boolean = false,
+    val isDeleted: Boolean = false,
+    val deletedAt: Long? = null,
+    val expiresAt: Long? = null
 ) {
-    /** Pending = unpaid and not manually completed. */
     val isPending: Boolean
         get() = remainingAmount > 0L && !isManuallyCompleted
 
-    /** Clear = fully paid or manually marked done. */
     val isClear: Boolean
         get() = !isPending
 

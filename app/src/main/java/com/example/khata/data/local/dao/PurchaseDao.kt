@@ -15,8 +15,12 @@ import kotlinx.coroutines.flow.Flow
 interface PurchaseDao {
 
     @Transaction
-    @Query("SELECT * FROM purchases ORDER BY createdAt DESC")
-    fun observeAllWithItems(): Flow<List<PurchaseWithItems>>
+    @Query("SELECT * FROM purchases WHERE isDeleted = 0 ORDER BY createdAt DESC")
+    fun observeActiveWithItems(): Flow<List<PurchaseWithItems>>
+
+    @Transaction
+    @Query("SELECT * FROM purchases WHERE isDeleted = 1 ORDER BY deletedAt DESC")
+    fun observeDeletedWithItems(): Flow<List<PurchaseWithItems>>
 
     @Transaction
     @Query("SELECT * FROM purchases WHERE id = :id LIMIT 1")
@@ -37,15 +41,38 @@ interface PurchaseDao {
     @Query("DELETE FROM purchases WHERE id = :id")
     suspend fun deletePurchaseById(id: Long)
 
+    @Query(
+        """
+        DELETE FROM purchases
+        WHERE isDeleted = 1 AND expiresAt IS NOT NULL AND expiresAt <= :now
+        """
+    )
+    suspend fun purgeExpiredPurchases(now: Long): Int
+
+    @Query(
+        """
+        DELETE FROM purchase_items
+        WHERE purchaseId NOT IN (SELECT id FROM purchases)
+        """
+    )
+    suspend fun purgeOrphanItems()
+
     @Query("SELECT COUNT(*) FROM purchases")
     suspend fun count(): Int
 
     @Query(
         """
-        SELECT COALESCE(SUM(totalPrice), 0) FROM purchase_items
+        SELECT COALESCE(SUM(pi.totalPrice), 0)
+        FROM purchase_items pi
+        INNER JOIN purchases p ON p.id = pi.purchaseId
+        WHERE p.isDeleted = 0
         """
     )
     fun observeTotalPurchases(): Flow<Long>
+
+    @Transaction
+    @Query("SELECT * FROM purchases WHERE isDeleted = 0 ORDER BY createdAt DESC")
+    suspend fun getAllActiveWithItems(): List<PurchaseWithItems>
 
     @Transaction
     suspend fun upsertPurchaseWithItems(
@@ -69,8 +96,24 @@ interface PurchaseDao {
     }
 
     @Transaction
-    suspend fun deletePurchaseCascade(id: Long) {
+    suspend fun permanentlyDeletePurchase(id: Long) {
         deleteItemsForPurchase(id)
         deletePurchaseById(id)
     }
+
+    @Transaction
+    suspend fun purgeExpired(now: Long) {
+        // Cascade FK handles items when purchase rows are deleted if CASCADE is set;
+        // still delete items explicitly then purchases for safety across SQLite configs.
+        val expiredIds = getExpiredDeletedIds(now)
+        expiredIds.forEach { permanentlyDeletePurchase(it) }
+    }
+
+    @Query(
+        """
+        SELECT id FROM purchases
+        WHERE isDeleted = 1 AND expiresAt IS NOT NULL AND expiresAt <= :now
+        """
+    )
+    suspend fun getExpiredDeletedIds(now: Long): List<Long>
 }

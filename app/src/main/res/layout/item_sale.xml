@@ -75,9 +75,9 @@
             android:paddingVertical="@dimen/_3sdp"
             android:textColor="@color/warning"
             android:textSize="@dimen/_10ssp"
-            app:layout_constraintBottom_toBottomOf="@id/tv_sale_date"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/tv_sale_date"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_sale_menu"
+            app:layout_constraintEnd_toEndOf="@+id/tv_customer_name"
+            app:layout_constraintTop_toTopOf="@+id/btn_sale_menu"
             tools:text="Pending" />
 
         <LinearLayout

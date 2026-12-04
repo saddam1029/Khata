@@ -34,9 +34,35 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".ui.sell.SaleDetailsActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.buy.PurchaseFormActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.account.AccountActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.account.LanguageActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.account.DeletedItemsActivity"
+            android:exported="false" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
     </application>
 

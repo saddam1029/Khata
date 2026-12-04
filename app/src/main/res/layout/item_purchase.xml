@@ -60,9 +60,9 @@
             android:layout_height="wrap_content"
             android:textColor="@color/text_secondary"
             android:textSize="@dimen/_11ssp"
-            app:layout_constraintBottom_toBottomOf="@id/tv_purchase_date"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/tv_purchase_date"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_purchase_menu"
+            app:layout_constraintEnd_toStartOf="@+id/btn_purchase_menu"
+            app:layout_constraintTop_toTopOf="@+id/btn_purchase_menu"
             tools:text="2 items" />
 
         <TextView

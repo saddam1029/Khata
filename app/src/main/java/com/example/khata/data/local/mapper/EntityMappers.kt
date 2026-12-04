@@ -19,7 +19,10 @@ fun SaleEntity.toDomain(): Sale = Sale(
     profit = profit,
     createdAt = createdAt,
     updatedAt = updatedAt,
-    isManuallyCompleted = isManuallyCompleted
+    isManuallyCompleted = isManuallyCompleted,
+    isDeleted = isDeleted,
+    deletedAt = deletedAt,
+    expiresAt = expiresAt
 )
 
 fun Sale.toEntity(): SaleEntity = SaleEntity(
@@ -33,7 +36,10 @@ fun Sale.toEntity(): SaleEntity = SaleEntity(
     profit = profit,
     createdAt = createdAt,
     updatedAt = updatedAt,
-    isManuallyCompleted = isManuallyCompleted
+    isManuallyCompleted = isManuallyCompleted,
+    isDeleted = isDeleted,
+    deletedAt = deletedAt,
+    expiresAt = expiresAt
 )
 
 fun PurchaseItemEntity.toDomain(): PurchaseItem = PurchaseItem(
@@ -57,12 +63,18 @@ fun PurchaseWithItems.toDomain(): Purchase = Purchase(
     title = purchase.title,
     createdAt = purchase.createdAt,
     updatedAt = purchase.updatedAt,
-    items = items.map { it.toDomain() }
+    items = items.map { it.toDomain() },
+    isDeleted = purchase.isDeleted,
+    deletedAt = purchase.deletedAt,
+    expiresAt = purchase.expiresAt
 )
 
 fun Purchase.toEntity(): PurchaseEntity = PurchaseEntity(
     id = id,
     title = title,
     createdAt = createdAt,
-    updatedAt = updatedAt
+    updatedAt = updatedAt,
+    isDeleted = isDeleted,
+    deletedAt = deletedAt,
+    expiresAt = expiresAt
 )

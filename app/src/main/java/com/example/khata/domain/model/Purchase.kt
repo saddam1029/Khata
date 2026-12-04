@@ -13,7 +13,10 @@ data class Purchase(
     val title: String,
     val createdAt: Long,
     val updatedAt: Long,
-    val items: List<PurchaseItem>
+    val items: List<PurchaseItem>,
+    val isDeleted: Boolean = false,
+    val deletedAt: Long? = null,
+    val expiresAt: Long? = null
 ) {
     val totalAmount: Long
         get() = items.sumOf { it.totalPrice }

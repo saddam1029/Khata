@@ -8,6 +8,10 @@ class ObserveSalesUseCase(private val repository: SaleRepository) {
     operator fun invoke(): Flow<List<Sale>> = repository.observeSales()
 }
 
+class ObserveDeletedSalesUseCase(private val repository: SaleRepository) {
+    operator fun invoke(): Flow<List<Sale>> = repository.observeDeletedSales()
+}
+
 class GetSaleUseCase(private val repository: SaleRepository) {
     suspend operator fun invoke(id: Long): Sale? = repository.getSale(id)
 }
@@ -42,7 +46,11 @@ class UpdateSaleUseCase(private val repository: SaleRepository) {
 }
 
 class DeleteSaleUseCase(private val repository: SaleRepository) {
-    suspend operator fun invoke(id: Long) = repository.deleteSale(id)
+    suspend operator fun invoke(id: Long) = repository.softDeleteSale(id)
+}
+
+class RecoverSaleUseCase(private val repository: SaleRepository) {
+    suspend operator fun invoke(id: Long) = repository.recoverSale(id)
 }
 
 class MarkSaleDoneUseCase(private val repository: SaleRepository) {

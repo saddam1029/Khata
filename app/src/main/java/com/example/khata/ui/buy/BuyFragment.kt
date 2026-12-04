@@ -4,7 +4,9 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageButton
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -22,14 +24,19 @@ import com.example.khata.presentation.buy.BuyViewModel
 import com.example.khata.presentation.common.khataFactory
 import com.example.khata.util.DateFormatUtils
 import com.example.khata.util.MoneyFormat
+import com.example.khata.util.PdfExportHelper
+import com.example.khata.util.PdfReportGenerator
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class BuyFragment : Fragment(), PurchaseAdapter.Listener {
 
     private val viewModel: BuyViewModel by viewModels { khataFactory() }
     private lateinit var adapter: PurchaseAdapter
     private lateinit var emptyView: TextView
+    private var purchases: List<Purchase> = emptyList()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -58,12 +65,40 @@ class BuyFragment : Fragment(), PurchaseAdapter.Listener {
             startActivity(PurchaseFormActivity.createIntent(requireContext()))
         }
 
+        view.findViewById<ImageButton>(R.id.btn_export_purchases_pdf).setOnClickListener {
+            exportPurchasesPdf()
+        }
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect { state ->
+                    purchases = state.purchases
                     adapter.submitList(state.purchases)
                     emptyView.visibility = if (state.isEmpty) View.VISIBLE else View.GONE
                 }
+            }
+        }
+    }
+
+    private fun exportPurchasesPdf() {
+        if (purchases.isEmpty()) {
+            Toast.makeText(requireContext(), R.string.pdf_empty_purchases, Toast.LENGTH_SHORT).show()
+            return
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val appName = getString(R.string.app_name)
+                val data = purchases
+                val pdf = withContext(Dispatchers.IO) {
+                    PdfReportGenerator.createPurchasesReport(requireContext(), appName, data)
+                }
+                PdfExportHelper.showSaveOrShareDialog(
+                    requireContext(),
+                    pdf,
+                    "khata_purchases_${System.currentTimeMillis()}.pdf"
+                )
+            } catch (_: Exception) {
+                Toast.makeText(requireContext(), R.string.pdf_failed, Toast.LENGTH_SHORT).show()
             }
         }
     }

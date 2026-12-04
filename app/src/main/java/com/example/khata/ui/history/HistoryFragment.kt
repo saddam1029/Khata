@@ -25,6 +25,7 @@ import com.example.khata.presentation.common.khataFactory
 import com.example.khata.presentation.history.HistoryDateFilter
 import com.example.khata.presentation.history.HistoryTypeFilter
 import com.example.khata.presentation.history.HistoryViewModel
+import com.example.khata.ui.sell.SaleDetailsActivity
 import com.example.khata.util.DateFormatUtils
 import com.example.khata.util.MoneyFormat
 import com.google.android.material.chip.ChipGroup
@@ -123,29 +124,7 @@ class HistoryFragment : Fragment() {
     private fun showEntryDetails(entry: HistoryEntry) {
         viewLifecycleOwner.lifecycleScope.launch {
             if (entry.type == HistoryType.SALE) {
-                val sale = viewModel.loadSale(entry.sourceId) ?: return@launch
-                val dialogView = layoutInflater.inflate(R.layout.dialog_sale_details, null)
-                dialogView.findViewById<TextView>(R.id.tv_detail_customer).text = sale.customerName
-                dialogView.findViewById<TextView>(R.id.tv_detail_date).text =
-                    DateFormatUtils.format(sale.createdAt)
-                dialogView.findViewById<TextView>(R.id.tv_detail_items).text = sale.itemsDescription
-                dialogView.findViewById<TextView>(R.id.tv_detail_amounts).text = buildString {
-                    appendLine("${getString(R.string.label_selling_price)}: ${MoneyFormat.rs(sale.sellingPrice)}")
-                    appendLine("${getString(R.string.label_received)}: ${MoneyFormat.rs(sale.receivedAmount)}")
-                    appendLine("${getString(R.string.label_remaining)}: ${MoneyFormat.rs(sale.remainingAmount)}")
-                    append("${getString(R.string.label_profit)}: ${MoneyFormat.rs(sale.profit)}")
-                }
-                val status = dialogView.findViewById<TextView>(R.id.tv_detail_status)
-                status.text = if (sale.isPending) {
-                    getString(R.string.status_pending)
-                } else {
-                    getString(R.string.status_clear)
-                }
-                AlertDialog.Builder(requireContext())
-                    .setTitle(R.string.sale_details_title)
-                    .setView(dialogView)
-                    .setPositiveButton(R.string.close, null)
-                    .show()
+                startActivity(SaleDetailsActivity.createIntent(requireContext(), entry.sourceId))
             } else {
                 val purchase = viewModel.loadPurchase(entry.sourceId) ?: return@launch
                 val dialogView = layoutInflater.inflate(R.layout.dialog_purchase_details, null)

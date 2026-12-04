@@ -10,7 +10,8 @@ import androidx.room.PrimaryKey
         Index(value = ["createdAt"]),
         Index(value = ["remainingAmount"]),
         Index(value = ["isManuallyCompleted"]),
-        Index(value = ["customerName"])
+        Index(value = ["customerName"]),
+        Index(value = ["isDeleted"])
     ]
 )
 data class SaleEntity(
@@ -25,5 +26,8 @@ data class SaleEntity(
     val profit: Long,
     val createdAt: Long,
     val updatedAt: Long,
-    val isManuallyCompleted: Boolean = false
+    val isManuallyCompleted: Boolean = false,
+    val isDeleted: Boolean = false,
+    val deletedAt: Long? = null,
+    val expiresAt: Long? = null
 )
