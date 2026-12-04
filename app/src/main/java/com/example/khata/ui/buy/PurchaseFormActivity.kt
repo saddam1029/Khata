@@ -3,35 +3,37 @@ package com.example.khata.ui.buy
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.khata.R
-import com.example.khata.data.KhataRepository
-import com.example.khata.data.Purchase
-import com.example.khata.data.PurchaseItem
+import com.example.khata.presentation.buy.PurchaseFormEvent
+import com.example.khata.presentation.buy.PurchaseFormViewModel
+import com.example.khata.presentation.common.khataFactory
 import com.example.khata.util.MoneyFormat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
+import kotlinx.coroutines.launch
 
 class PurchaseFormActivity : AppCompatActivity() {
 
-    private var editingPurchaseId: Long = -1L
-    private var originalDateMillis: Long = System.currentTimeMillis()
-    private var originalTitle: String = ""
-    private var editingLineId: Long = -1L
+    private val viewModel: PurchaseFormViewModel by viewModels { khataFactory() }
 
-    private val draftItems = mutableListOf<PurchaseItem>()
     private lateinit var itemAdapter: PurchaseItemAdapter
-
     private lateinit var tilName: TextInputLayout
     private lateinit var tilQuantity: TextInputLayout
     private lateinit var tilPrice: TextInputLayout
@@ -42,6 +44,10 @@ class PurchaseFormActivity : AppCompatActivity() {
     private lateinit var tvTotalQuantity: TextView
     private lateinit var tvGrandTotal: TextView
     private lateinit var btnAddItem: MaterialButton
+    private lateinit var btnSave: MaterialButton
+
+    private var suppressWatchers = false
+    private var didPrefill = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,30 +62,93 @@ class PurchaseFormActivity : AppCompatActivity() {
 
         bindViews()
         itemAdapter = PurchaseItemAdapter(
-            onEdit = { item -> loadItemIntoForm(item) },
-            onRemove = { item ->
-                draftItems.removeAll { it.id == item.id }
-                if (editingLineId == item.id) resetItemForm()
-                refreshItems()
-            }
+            onEdit = { viewModel.startEditItem(it) },
+            onRemove = { viewModel.removeItem(it.id) }
         )
         findViewById<RecyclerView>(R.id.rv_purchase_items).apply {
             layoutManager = LinearLayoutManager(this@PurchaseFormActivity)
             adapter = itemAdapter
         }
 
-        editingPurchaseId = intent.getLongExtra(EXTRA_PURCHASE_ID, -1L)
-        if (editingPurchaseId > 0) {
+        val purchaseId = intent.getLongExtra(EXTRA_PURCHASE_ID, -1L)
+        if (purchaseId > 0) {
             findViewById<TextView>(R.id.tv_purchase_form_title).setText(R.string.edit_purchase)
-            preload(editingPurchaseId)
-        } else {
-            refreshItems()
         }
+        viewModel.load(purchaseId)
+
+        etName.addTextChangedListener(SimpleWatcher {
+            if (!suppressWatchers) viewModel.onItemNameChanged(it)
+        })
+        etQuantity.addTextChangedListener(SimpleWatcher {
+            if (!suppressWatchers) viewModel.onItemQuantityChanged(it)
+        })
+        etPrice.addTextChangedListener(SimpleWatcher {
+            if (!suppressWatchers) viewModel.onItemPriceChanged(it)
+        })
 
         findViewById<ImageButton>(R.id.btn_purchase_form_back).setOnClickListener { finish() }
         findViewById<MaterialButton>(R.id.btn_cancel_purchase).setOnClickListener { finish() }
-        btnAddItem.setOnClickListener { addOrUpdateItem() }
-        findViewById<MaterialButton>(R.id.btn_save_purchase).setOnClickListener { savePurchase() }
+        btnAddItem.setOnClickListener { viewModel.addOrUpdateItem() }
+        btnSave.setOnClickListener {
+            viewModel.save { id ->
+                getString(R.string.purchase_title_format, id.toInt().coerceAtMost(999))
+            }
+        }
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    viewModel.uiState.collect { state ->
+                        btnSave.isEnabled = !state.isSaving
+                        itemAdapter.submitList(state.items)
+                        tvTotalItems.text =
+                            "${getString(R.string.label_total_items)}: ${state.totalItems}"
+                        tvTotalQuantity.text =
+                            "${getString(R.string.label_total_quantity)}: ${state.totalQuantity}"
+                        tvGrandTotal.text =
+                            "${getString(R.string.label_grand_total)}: ${MoneyFormat.rs(state.grandTotal)}"
+                        tilName.error = state.nameError
+                        tilQuantity.error = state.quantityError
+                        tilPrice.error = state.priceError
+                        btnAddItem.setText(
+                            if (state.editingItemId != -1L) R.string.action_edit else R.string.add_another_item
+                        )
+
+                        suppressWatchers = true
+                        if (etName.text?.toString() != state.itemName) etName.setText(state.itemName)
+                        if (etQuantity.text?.toString() != state.itemQuantity) {
+                            etQuantity.setText(state.itemQuantity)
+                        }
+                        if (etPrice.text?.toString() != state.itemPrice) {
+                            etPrice.setText(state.itemPrice)
+                        }
+                        suppressWatchers = false
+                        didPrefill = state.isLoaded
+                    }
+                }
+                launch {
+                    viewModel.events.collect { event ->
+                        when (event) {
+                            PurchaseFormEvent.Saved -> {
+                                Toast.makeText(
+                                    this@PurchaseFormActivity,
+                                    R.string.purchase_saved,
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                                finish()
+                            }
+                            is PurchaseFormEvent.Error -> {
+                                Toast.makeText(
+                                    this@PurchaseFormActivity,
+                                    event.message,
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private fun bindViews() {
@@ -93,106 +162,13 @@ class PurchaseFormActivity : AppCompatActivity() {
         tvTotalQuantity = findViewById(R.id.tv_total_quantity)
         tvGrandTotal = findViewById(R.id.tv_grand_total)
         btnAddItem = findViewById(R.id.btn_add_item)
+        btnSave = findViewById(R.id.btn_save_purchase)
     }
 
-    private fun preload(id: Long) {
-        val purchase = KhataRepository.getPurchase(id) ?: return
-        originalDateMillis = purchase.dateMillis
-        originalTitle = purchase.title
-        draftItems.clear()
-        draftItems.addAll(purchase.items)
-        refreshItems()
-    }
-
-    private fun loadItemIntoForm(item: PurchaseItem) {
-        editingLineId = item.id
-        etName.setText(item.name)
-        etQuantity.setText(item.quantity.toString())
-        etPrice.setText(item.totalPrice.toLong().toString())
-        btnAddItem.text = getString(R.string.action_edit)
-    }
-
-    private fun resetItemForm() {
-        editingLineId = -1L
-        etName.text = null
-        etQuantity.text = null
-        etPrice.text = null
-        tilName.error = null
-        tilQuantity.error = null
-        tilPrice.error = null
-        btnAddItem.text = getString(R.string.add_another_item)
-    }
-
-    private fun addOrUpdateItem() {
-        tilName.error = null
-        tilQuantity.error = null
-        tilPrice.error = null
-
-        val name = etName.text?.toString()?.trim().orEmpty()
-        val quantity = etQuantity.text?.toString()?.toIntOrNull() ?: 0
-        val price = MoneyFormat.parse(etPrice.text?.toString().orEmpty())
-
-        var valid = true
-        if (name.isBlank()) {
-            tilName.error = getString(R.string.error_required)
-            valid = false
-        }
-        if (quantity <= 0) {
-            tilQuantity.error = getString(R.string.error_invalid_quantity)
-            valid = false
-        }
-        if (etPrice.text.isNullOrBlank() || price <= 0) {
-            tilPrice.error = getString(R.string.error_invalid_amount)
-            valid = false
-        }
-        if (!valid) return
-
-        val item = PurchaseItem(
-            id = if (editingLineId > 0) editingLineId else KhataRepository.nextId(),
-            name = name,
-            quantity = quantity,
-            totalPrice = price
-        )
-        val index = draftItems.indexOfFirst { it.id == item.id }
-        if (index >= 0) {
-            draftItems[index] = item
-        } else {
-            draftItems.add(item)
-        }
-        resetItemForm()
-        refreshItems()
-    }
-
-    private fun refreshItems() {
-        itemAdapter.submitList(draftItems.toList())
-        val totalQty = draftItems.sumOf { it.quantity }
-        val grand = draftItems.sumOf { it.totalPrice }
-        tvTotalItems.text = "${getString(R.string.label_total_items)}: ${draftItems.size}"
-        tvTotalQuantity.text = "${getString(R.string.label_total_quantity)}: $totalQty"
-        tvGrandTotal.text = "${getString(R.string.label_grand_total)}: ${MoneyFormat.rs(grand)}"
-    }
-
-    private fun savePurchase() {
-        if (draftItems.isEmpty()) {
-            Toast.makeText(this, R.string.error_add_at_least_one_item, Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        val id = if (editingPurchaseId > 0) editingPurchaseId else KhataRepository.nextId()
-        val title = if (editingPurchaseId > 0 && originalTitle.isNotBlank()) {
-            originalTitle
-        } else {
-            getString(R.string.purchase_title_format, id.toInt().coerceAtMost(999))
-        }
-
-        val purchase = Purchase(
-            id = id,
-            title = title,
-            dateMillis = if (editingPurchaseId > 0) originalDateMillis else System.currentTimeMillis(),
-            items = draftItems.toList()
-        )
-        KhataRepository.upsertPurchase(purchase)
-        finish()
+    private class SimpleWatcher(private val onChange: (String) -> Unit) : TextWatcher {
+        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
+        override fun afterTextChanged(s: Editable?) = onChange(s?.toString().orEmpty())
     }
 
     companion object {

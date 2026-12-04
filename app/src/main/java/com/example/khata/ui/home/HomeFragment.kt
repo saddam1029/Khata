@@ -9,19 +9,22 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.khata.R
-import com.example.khata.data.Purchase
-import com.example.khata.data.Sale
-import com.example.khata.ui.KhataViewModel
+import com.example.khata.presentation.common.khataFactory
+import com.example.khata.presentation.home.HomeViewModel
 import com.example.khata.util.MoneyFormat
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment() {
 
-    private val viewModel: KhataViewModel by activityViewModels()
+    private val viewModel: HomeViewModel by viewModels { khataFactory() }
     private lateinit var recentAdapter: RecentSaleAdapter
 
     override fun onCreateView(
@@ -50,33 +53,27 @@ class HomeFragment : Fragment() {
                 .selectedItemId = R.id.nav_history
         }
 
-        viewModel.sales.observe(viewLifecycleOwner) { sales ->
-            bindDashboard(sales, viewModel.purchases.value.orEmpty())
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.dashboard.collect { summary ->
+                    view.findViewById<TextView>(R.id.tv_total_profit_amount).text =
+                        MoneyFormat.rs(summary.totalProfit)
+                    view.findViewById<TextView>(R.id.tv_total_sales_value).text =
+                        MoneyFormat.rs(summary.totalSales)
+                    view.findViewById<TextView>(R.id.tv_received_amount_value).text =
+                        MoneyFormat.rs(summary.receivedAmount)
+                    view.findViewById<TextView>(R.id.tv_pending_payments_value).text =
+                        MoneyFormat.rs(summary.pendingPayments)
+                    view.findViewById<TextView>(R.id.tv_total_purchases_value).text =
+                        MoneyFormat.rs(summary.totalPurchases)
+
+                    recentAdapter.submitList(summary.recentSales)
+                    view.findViewById<RecyclerView>(R.id.rv_recent_sales).visibility =
+                        if (summary.recentSales.isEmpty()) View.GONE else View.VISIBLE
+                    view.findViewById<TextView>(R.id.tv_recent_empty).visibility =
+                        if (summary.recentSales.isEmpty()) View.VISIBLE else View.GONE
+                }
+            }
         }
-        viewModel.purchases.observe(viewLifecycleOwner) { purchases ->
-            bindDashboard(viewModel.sales.value.orEmpty(), purchases)
-        }
-    }
-
-    private fun bindDashboard(sales: List<Sale>, purchases: List<Purchase>) {
-        val root = view ?: return
-        val totalSales = sales.sumOf { it.sellingPrice }
-        val received = sales.sumOf { it.receivedAmount }
-        val pending = sales.sumOf { it.remainingAmount }
-        val totalPurchases = purchases.sumOf { it.totalAmount }
-        val totalProfit = sales.sumOf { it.profit }
-
-        root.findViewById<TextView>(R.id.tv_total_profit_amount).text = MoneyFormat.rs(totalProfit)
-        root.findViewById<TextView>(R.id.tv_total_sales_value).text = MoneyFormat.rs(totalSales)
-        root.findViewById<TextView>(R.id.tv_received_amount_value).text = MoneyFormat.rs(received)
-        root.findViewById<TextView>(R.id.tv_pending_payments_value).text = MoneyFormat.rs(pending)
-        root.findViewById<TextView>(R.id.tv_total_purchases_value).text = MoneyFormat.rs(totalPurchases)
-
-        val recent = sales.sortedByDescending { it.dateMillis }.take(3)
-        recentAdapter.submitList(recent)
-        root.findViewById<RecyclerView>(R.id.rv_recent_sales).visibility =
-            if (recent.isEmpty()) View.GONE else View.VISIBLE
-        root.findViewById<TextView>(R.id.tv_recent_empty).visibility =
-            if (recent.isEmpty()) View.VISIBLE else View.GONE
     }
 }

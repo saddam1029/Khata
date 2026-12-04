@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.khata.R
-import com.example.khata.data.Sale
+import com.example.khata.domain.model.Sale
 import com.example.khata.util.DateFormatUtils
 import com.example.khata.util.MoneyFormat
 import com.google.android.material.card.MaterialCardView
@@ -59,13 +59,13 @@ class SaleAdapter(
         fun bind(sale: Sale) {
             val context = itemView.context
             customerName.text = sale.customerName
-            saleDate.text = DateFormatUtils.format(sale.dateMillis)
+            saleDate.text = DateFormatUtils.format(sale.createdAt)
             sellingPrice.text = MoneyFormat.rs(sale.sellingPrice)
             receivedAmount.text = MoneyFormat.rs(sale.receivedAmount)
             remainingAmount.text = MoneyFormat.rs(sale.remainingAmount)
             profitAmount.text = MoneyFormat.rs(sale.profit)
 
-            if (sale.markedAsDone) {
+            if (sale.isClear) {
                 customerName.paintFlags = customerName.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
             } else {
                 customerName.paintFlags = customerName.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
@@ -111,7 +111,6 @@ class SaleAdapter(
 
     private object DiffCallback : DiffUtil.ItemCallback<Sale>() {
         override fun areItemsTheSame(oldItem: Sale, newItem: Sale): Boolean = oldItem.id == newItem.id
-
         override fun areContentsTheSame(oldItem: Sale, newItem: Sale): Boolean = oldItem == newItem
     }
 }

@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.khata.R
-import com.example.khata.data.PurchaseItem
+import com.example.khata.domain.model.PurchaseItem
 import com.example.khata.util.MoneyFormat
 
 class PurchaseItemAdapter(

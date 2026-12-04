@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.khata.R
-import com.example.khata.data.Sale
+import com.example.khata.domain.model.Sale
 import com.example.khata.util.DateFormatUtils
 import com.example.khata.util.MoneyFormat
 
@@ -34,7 +34,7 @@ class RecentSaleAdapter : ListAdapter<Sale, RecentSaleAdapter.ViewHolder>(DiffCa
         fun bind(sale: Sale) {
             val context = itemView.context
             customer.text = sale.customerName
-            date.text = DateFormatUtils.format(sale.dateMillis)
+            date.text = DateFormatUtils.format(sale.createdAt)
             amount.text = MoneyFormat.rs(sale.sellingPrice)
             if (sale.isPending) {
                 status.text = context.getString(R.string.status_pending)

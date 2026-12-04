@@ -7,24 +7,29 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.widget.ImageButton
 import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.example.khata.R
-import com.example.khata.data.KhataRepository
-import com.example.khata.data.Sale
+import com.example.khata.presentation.common.khataFactory
+import com.example.khata.presentation.sell.SaleFormEvent
+import com.example.khata.presentation.sell.SaleFormViewModel
 import com.example.khata.util.MoneyFormat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
+import kotlinx.coroutines.launch
 
 class SaleFormActivity : AppCompatActivity() {
 
-    private var editingSaleId: Long = -1L
-    private var originalDateMillis: Long = System.currentTimeMillis()
-    private var originalMarkedDone: Boolean = false
+    private val viewModel: SaleFormViewModel by viewModels { khataFactory() }
 
     private lateinit var tilCustomer: TextInputLayout
     private lateinit var tilItems: TextInputLayout
@@ -38,6 +43,10 @@ class SaleFormActivity : AppCompatActivity() {
     private lateinit var etReceived: TextInputEditText
     private lateinit var tvRemaining: TextView
     private lateinit var tvProfit: TextView
+    private lateinit var btnSave: MaterialButton
+
+    private var suppressWatchers = false
+    private var didPrefill = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,25 +60,80 @@ class SaleFormActivity : AppCompatActivity() {
         }
 
         bindViews()
-        editingSaleId = intent.getLongExtra(EXTRA_SALE_ID, -1L)
-        if (editingSaleId > 0) {
+        val saleId = intent.getLongExtra(EXTRA_SALE_ID, -1L)
+        if (saleId > 0) {
             findViewById<TextView>(R.id.tv_sale_form_title).setText(R.string.edit_sale)
-            preload(editingSaleId)
         }
+        viewModel.load(saleId)
 
-        val watcher = object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
-            override fun afterTextChanged(s: Editable?) = updateCalculations()
-        }
-        etCost.addTextChangedListener(watcher)
-        etSelling.addTextChangedListener(watcher)
-        etReceived.addTextChangedListener(watcher)
-        updateCalculations()
+        etCustomer.addTextChangedListener(SimpleWatcher {
+            if (!suppressWatchers) viewModel.onCustomerChanged(it)
+        })
+        etItems.addTextChangedListener(SimpleWatcher {
+            if (!suppressWatchers) viewModel.onItemsChanged(it)
+        })
+        etCost.addTextChangedListener(SimpleWatcher {
+            if (!suppressWatchers) viewModel.onCostChanged(it)
+        })
+        etSelling.addTextChangedListener(SimpleWatcher {
+            if (!suppressWatchers) viewModel.onSellingChanged(it)
+        })
+        etReceived.addTextChangedListener(SimpleWatcher {
+            if (!suppressWatchers) viewModel.onReceivedChanged(it)
+        })
 
         findViewById<ImageButton>(R.id.btn_sale_form_back).setOnClickListener { finish() }
         findViewById<MaterialButton>(R.id.btn_cancel_sale).setOnClickListener { finish() }
-        findViewById<MaterialButton>(R.id.btn_save_sale).setOnClickListener { saveSale() }
+        btnSave.setOnClickListener { viewModel.save() }
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    viewModel.uiState.collect { state ->
+                        btnSave.isEnabled = !state.isSaving
+                        tvRemaining.text = MoneyFormat.rs(state.remaining)
+                        tvProfit.text = MoneyFormat.rs(state.profit)
+                        tilCustomer.error = state.customerError
+                        tilItems.error = state.itemsError
+                        tilCost.error = state.costError
+                        tilSelling.error = state.sellingError
+                        tilReceived.error = state.receivedError
+
+                        if (state.isLoaded && !didPrefill) {
+                            didPrefill = true
+                            suppressWatchers = true
+                            etCustomer.setText(state.customerName)
+                            etItems.setText(state.itemsDescription)
+                            etCost.setText(state.totalCost)
+                            etSelling.setText(state.sellingPrice)
+                            etReceived.setText(state.receivedAmount)
+                            suppressWatchers = false
+                        }
+                    }
+                }
+                launch {
+                    viewModel.events.collect { event ->
+                        when (event) {
+                            SaleFormEvent.Saved -> {
+                                Toast.makeText(
+                                    this@SaleFormActivity,
+                                    R.string.sale_saved,
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                                finish()
+                            }
+                            is SaleFormEvent.Error -> {
+                                Toast.makeText(
+                                    this@SaleFormActivity,
+                                    event.message,
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private fun bindViews() {
@@ -85,87 +149,13 @@ class SaleFormActivity : AppCompatActivity() {
         etReceived = findViewById(R.id.et_received_amount)
         tvRemaining = findViewById(R.id.tv_calculated_remaining)
         tvProfit = findViewById(R.id.tv_calculated_profit)
+        btnSave = findViewById(R.id.btn_save_sale)
     }
 
-    private fun preload(id: Long) {
-        val sale = KhataRepository.getSale(id) ?: return
-        originalDateMillis = sale.dateMillis
-        originalMarkedDone = sale.markedAsDone
-        etCustomer.setText(sale.customerName)
-        etItems.setText(sale.itemsDescription)
-        etCost.setText(sale.totalCost.toLong().toString())
-        etSelling.setText(sale.sellingPrice.toLong().toString())
-        etReceived.setText(sale.receivedAmount.toLong().toString())
-    }
-
-    private fun updateCalculations() {
-        val cost = MoneyFormat.parse(etCost.text?.toString().orEmpty())
-        val selling = MoneyFormat.parse(etSelling.text?.toString().orEmpty())
-        val received = MoneyFormat.parse(etReceived.text?.toString().orEmpty())
-        tvRemaining.text = MoneyFormat.rs((selling - received).coerceAtLeast(0.0))
-        tvProfit.text = MoneyFormat.rs(selling - cost)
-    }
-
-    private fun saveSale() {
-        clearErrors()
-        val customer = etCustomer.text?.toString()?.trim().orEmpty()
-        val items = etItems.text?.toString()?.trim().orEmpty()
-        val cost = MoneyFormat.parse(etCost.text?.toString().orEmpty())
-        val selling = MoneyFormat.parse(etSelling.text?.toString().orEmpty())
-        val received = MoneyFormat.parse(etReceived.text?.toString().orEmpty())
-
-        var valid = true
-        if (customer.isBlank()) {
-            tilCustomer.error = getString(R.string.error_required)
-            valid = false
-        }
-        if (items.isBlank()) {
-            tilItems.error = getString(R.string.error_required)
-            valid = false
-        }
-        if (etCost.text.isNullOrBlank()) {
-            tilCost.error = getString(R.string.error_invalid_amount)
-            valid = false
-        }
-        if (etSelling.text.isNullOrBlank() || selling <= 0) {
-            tilSelling.error = getString(R.string.error_invalid_amount)
-            valid = false
-        }
-        if (etReceived.text.isNullOrBlank()) {
-            tilReceived.error = getString(R.string.error_invalid_amount)
-            valid = false
-        } else if (received > selling) {
-            tilReceived.error = getString(R.string.error_received_exceeds)
-            valid = false
-        }
-        if (!valid) return
-
-        val id = if (editingSaleId > 0) editingSaleId else KhataRepository.nextId()
-        val remaining = (selling - received).coerceAtLeast(0.0)
-        val sale = Sale(
-            id = id,
-            customerName = customer,
-            itemsDescription = items,
-            totalCost = cost,
-            sellingPrice = selling,
-            receivedAmount = received,
-            dateMillis = if (editingSaleId > 0) originalDateMillis else System.currentTimeMillis(),
-            markedAsDone = if (remaining <= 0.0) {
-                if (editingSaleId > 0) originalMarkedDone else false
-            } else {
-                false
-            }
-        )
-        KhataRepository.upsertSale(sale)
-        finish()
-    }
-
-    private fun clearErrors() {
-        tilCustomer.error = null
-        tilItems.error = null
-        tilCost.error = null
-        tilSelling.error = null
-        tilReceived.error = null
+    private class SimpleWatcher(private val onChange: (String) -> Unit) : TextWatcher {
+        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
+        override fun afterTextChanged(s: Editable?) = onChange(s?.toString().orEmpty())
     }
 
     companion object {

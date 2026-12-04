@@ -9,10 +9,11 @@ object MoneyFormat {
         minimumFractionDigits = 0
     }
 
-    fun rs(amount: Double): String = "Rs. ${numberFormat.format(amount)}"
+    fun rs(amount: Long): String = "Rs. ${numberFormat.format(amount)}"
 
-    fun parse(input: String): Double {
+    fun parseLong(input: String): Long? {
         val cleaned = input.replace(",", "").replace("Rs.", "", ignoreCase = true).trim()
-        return cleaned.toDoubleOrNull() ?: 0.0
+        if (cleaned.isEmpty()) return null
+        return cleaned.toLongOrNull()
     }
 }

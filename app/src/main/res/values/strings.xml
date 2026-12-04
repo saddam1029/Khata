@@ -73,6 +73,8 @@
     <string name="error_required">Required</string>
     <string name="error_invalid_amount">Enter a valid amount</string>
     <string name="error_received_exceeds">Received cannot exceed selling price</string>
+    <string name="sale_saved">Sale saved</string>
+    <string name="purchase_saved">Purchase saved</string>
 
     <!-- Buy -->
     <string name="buy_title">Buy</string>

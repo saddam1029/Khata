@@ -10,19 +10,24 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.khata.R
-import com.example.khata.data.Purchase
-import com.example.khata.ui.KhataViewModel
+import com.example.khata.domain.model.Purchase
+import com.example.khata.presentation.buy.BuyViewModel
+import com.example.khata.presentation.common.khataFactory
 import com.example.khata.util.DateFormatUtils
 import com.example.khata.util.MoneyFormat
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+import kotlinx.coroutines.launch
 
 class BuyFragment : Fragment(), PurchaseAdapter.Listener {
 
-    private val viewModel: KhataViewModel by activityViewModels()
+    private val viewModel: BuyViewModel by viewModels { khataFactory() }
     private lateinit var adapter: PurchaseAdapter
     private lateinit var emptyView: TextView
 
@@ -41,19 +46,25 @@ class BuyFragment : Fragment(), PurchaseAdapter.Listener {
             insets
         }
 
-        adapter = PurchaseAdapter(this)
-        val recycler = view.findViewById<RecyclerView>(R.id.rv_purchases)
-        recycler.layoutManager = LinearLayoutManager(requireContext())
-        recycler.adapter = adapter
+        val purchaseAdapter = PurchaseAdapter(this)
+        adapter = purchaseAdapter
+        view.findViewById<RecyclerView>(R.id.rv_purchases).apply {
+            layoutManager = LinearLayoutManager(requireContext())
+            this.adapter = purchaseAdapter
+        }
         emptyView = view.findViewById(R.id.tv_purchases_empty)
 
         view.findViewById<ExtendedFloatingActionButton>(R.id.fab_add_purchase).setOnClickListener {
             startActivity(PurchaseFormActivity.createIntent(requireContext()))
         }
 
-        viewModel.purchases.observe(viewLifecycleOwner) { purchases ->
-            adapter.submitList(purchases)
-            emptyView.visibility = if (purchases.isEmpty()) View.VISIBLE else View.GONE
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiState.collect { state ->
+                    adapter.submitList(state.purchases)
+                    emptyView.visibility = if (state.isEmpty) View.VISIBLE else View.GONE
+                }
+            }
         }
     }
 
@@ -65,28 +76,23 @@ class BuyFragment : Fragment(), PurchaseAdapter.Listener {
         AlertDialog.Builder(requireContext())
             .setTitle(R.string.delete_purchase_title)
             .setMessage(R.string.delete_purchase_message)
-            .setPositiveButton(R.string.delete) { _, _ -> viewModel.deletePurchase(purchase.id) }
+            .setPositiveButton(R.string.delete) { _, _ -> viewModel.delete(purchase.id) }
             .setNegativeButton(R.string.cancel, null)
             .show()
     }
 
-    override fun onViewDetails(purchase: Purchase) {
-        showDetails(purchase)
-    }
+    override fun onViewDetails(purchase: Purchase) = showDetails(purchase)
 
-    override fun onItemClick(purchase: Purchase) {
-        showDetails(purchase)
-    }
+    override fun onItemClick(purchase: Purchase) = showDetails(purchase)
 
     private fun showDetails(purchase: Purchase) {
         val dialogView = layoutInflater.inflate(R.layout.dialog_purchase_details, null)
         dialogView.findViewById<TextView>(R.id.tv_detail_purchase_title).text = purchase.title
         dialogView.findViewById<TextView>(R.id.tv_detail_purchase_date).text =
-            DateFormatUtils.format(purchase.dateMillis)
+            DateFormatUtils.format(purchase.createdAt)
         dialogView.findViewById<TextView>(R.id.tv_detail_purchase_items).text = purchase.itemsSummary
         dialogView.findViewById<TextView>(R.id.tv_detail_purchase_total).text =
             "Total: ${MoneyFormat.rs(purchase.totalAmount)}"
-
         AlertDialog.Builder(requireContext())
             .setTitle(R.string.purchase_details_title)
             .setView(dialogView)

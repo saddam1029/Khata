@@ -11,8 +11,8 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.khata.R
-import com.example.khata.data.HistoryEntry
-import com.example.khata.data.HistoryType
+import com.example.khata.domain.model.HistoryEntry
+import com.example.khata.domain.model.HistoryType
 import com.example.khata.util.DateFormatUtils
 import com.example.khata.util.MoneyFormat
 

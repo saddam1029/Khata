@@ -1,19 +1,21 @@
-package com.example.khata.data
+package com.example.khata.domain.model
 
 data class PurchaseItem(
-    val id: Long,
+    val id: Long = 0L,
+    val purchaseId: Long = 0L,
     val name: String,
     val quantity: Int,
-    val totalPrice: Double
+    val totalPrice: Long
 )
 
 data class Purchase(
-    val id: Long,
+    val id: Long = 0L,
     val title: String,
-    val dateMillis: Long,
+    val createdAt: Long,
+    val updatedAt: Long,
     val items: List<PurchaseItem>
 ) {
-    val totalAmount: Double
+    val totalAmount: Long
         get() = items.sumOf { it.totalPrice }
 
     val totalQuantity: Int
@@ -24,12 +26,6 @@ data class Purchase(
 
     val itemsSummary: String
         get() = items.joinToString(separator = "\n") { item ->
-            "${item.name} – ${item.quantity} pieces – Rs. ${formatWhole(item.totalPrice)}"
+            "${item.name} – ${item.quantity} pieces – Rs. ${"%,d".format(item.totalPrice)}"
         }
-
-    companion object {
-        private fun formatWhole(amount: Double): String {
-            return "%,d".format(amount.toLong())
-        }
-    }
 }

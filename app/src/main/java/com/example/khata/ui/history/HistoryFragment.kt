@@ -12,33 +12,31 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.khata.R
-import com.example.khata.data.HistoryEntry
-import com.example.khata.data.HistoryType
-import com.example.khata.ui.KhataViewModel
+import com.example.khata.domain.model.HistoryEntry
+import com.example.khata.domain.model.HistoryType
+import com.example.khata.presentation.common.khataFactory
+import com.example.khata.presentation.history.HistoryDateFilter
+import com.example.khata.presentation.history.HistoryTypeFilter
+import com.example.khata.presentation.history.HistoryViewModel
 import com.example.khata.util.DateFormatUtils
 import com.example.khata.util.MoneyFormat
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.textfield.TextInputEditText
-import java.util.Calendar
+import kotlinx.coroutines.launch
 
 class HistoryFragment : Fragment() {
 
-    private enum class TypeFilter { ALL, SALES, PURCHASES }
-    private enum class DateFilter { ALL, DAILY, WEEKLY, MONTHLY }
-
-    private val viewModel: KhataViewModel by activityViewModels()
+    private val viewModel: HistoryViewModel by viewModels { khataFactory() }
     private lateinit var adapter: HistoryAdapter
     private lateinit var emptyView: TextView
-
-    private var typeFilter = TypeFilter.ALL
-    private var dateFilter = DateFilter.ALL
-    private var searchQuery = ""
-    private var allEntries: List<HistoryEntry> = emptyList()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -55,10 +53,12 @@ class HistoryFragment : Fragment() {
             insets
         }
 
-        adapter = HistoryAdapter { entry -> showEntryDetails(entry) }
-        val recycler = view.findViewById<RecyclerView>(R.id.rv_history)
-        recycler.layoutManager = LinearLayoutManager(requireContext())
-        recycler.adapter = adapter
+        val historyAdapter = HistoryAdapter { entry -> showEntryDetails(entry) }
+        adapter = historyAdapter
+        view.findViewById<RecyclerView>(R.id.rv_history).apply {
+            layoutManager = LinearLayoutManager(requireContext())
+            this.adapter = historyAdapter
+        }
         emptyView = view.findViewById(R.id.tv_history_empty)
 
         val tabs = view.findViewById<TabLayout>(R.id.tab_history_filter)
@@ -67,12 +67,13 @@ class HistoryFragment : Fragment() {
         tabs.addTab(tabs.newTab().setText(R.string.tab_purchases))
         tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
-                typeFilter = when (tab.position) {
-                    1 -> TypeFilter.SALES
-                    2 -> TypeFilter.PURCHASES
-                    else -> TypeFilter.ALL
-                }
-                renderList()
+                viewModel.setTypeFilter(
+                    when (tab.position) {
+                        1 -> HistoryTypeFilter.SALES
+                        2 -> HistoryTypeFilter.PURCHASES
+                        else -> HistoryTypeFilter.ALL
+                    }
+                )
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab) = Unit
@@ -81,13 +82,14 @@ class HistoryFragment : Fragment() {
 
         view.findViewById<ChipGroup>(R.id.chip_group_date_filter)
             .setOnCheckedStateChangeListener { _, checkedIds ->
-                dateFilter = when (checkedIds.firstOrNull()) {
-                    R.id.chip_date_daily -> DateFilter.DAILY
-                    R.id.chip_date_weekly -> DateFilter.WEEKLY
-                    R.id.chip_date_monthly -> DateFilter.MONTHLY
-                    else -> DateFilter.ALL
-                }
-                renderList()
+                viewModel.setDateFilter(
+                    when (checkedIds.firstOrNull()) {
+                        R.id.chip_date_daily -> HistoryDateFilter.DAILY
+                        R.id.chip_date_weekly -> HistoryDateFilter.WEEKLY
+                        R.id.chip_date_monthly -> HistoryDateFilter.MONTHLY
+                        else -> HistoryDateFilter.ALL
+                    }
+                )
             }
 
         view.findViewById<TextInputEditText>(R.id.et_search_history)
@@ -95,115 +97,71 @@ class HistoryFragment : Fragment() {
                 override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
                 override fun afterTextChanged(s: Editable?) {
-                    searchQuery = s?.toString().orEmpty().trim()
-                    renderList()
+                    viewModel.setSearchQuery(s?.toString().orEmpty())
                 }
             })
 
-        viewModel.history.observe(viewLifecycleOwner) { entries ->
-            allEntries = entries
-            renderList()
-        }
-    }
-
-    private fun renderList() {
-        val now = System.currentTimeMillis()
-        val filtered = allEntries
-            .filter { entry ->
-                when (typeFilter) {
-                    TypeFilter.ALL -> true
-                    TypeFilter.SALES -> entry.type == HistoryType.SALE
-                    TypeFilter.PURCHASES -> entry.type == HistoryType.PURCHASE
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiState.collect { state ->
+                    adapter.submitList(state.entries)
+                    emptyView.visibility = if (state.isEmpty) View.VISIBLE else View.GONE
+                    emptyView.text = if (
+                        state.searchQuery.isNotBlank() ||
+                        state.typeFilter != HistoryTypeFilter.ALL ||
+                        state.dateFilter != HistoryDateFilter.ALL
+                    ) {
+                        getString(R.string.empty_history_search)
+                    } else {
+                        getString(R.string.empty_history)
+                    }
                 }
             }
-            .filter { entry -> matchesDateFilter(entry.dateMillis, now) }
-            .filter { entry -> matchesSearch(entry) }
-
-        adapter.submitList(filtered)
-        emptyView.visibility = if (filtered.isEmpty()) View.VISIBLE else View.GONE
-        emptyView.text = if (searchQuery.isNotBlank() || typeFilter != TypeFilter.ALL || dateFilter != DateFilter.ALL) {
-            getString(R.string.empty_history_search)
-        } else {
-            getString(R.string.empty_history)
-        }
-    }
-
-    private fun matchesSearch(entry: HistoryEntry): Boolean {
-        if (searchQuery.isBlank()) return true
-        if (entry.title.contains(searchQuery, ignoreCase = true) ||
-            entry.statusLabel.contains(searchQuery, ignoreCase = true)
-        ) {
-            return true
-        }
-        return when (entry.type) {
-            HistoryType.SALE ->
-                viewModel.getSale(entry.sourceId)
-                    ?.itemsDescription
-                    ?.contains(searchQuery, ignoreCase = true) == true
-            HistoryType.PURCHASE ->
-                viewModel.getPurchase(entry.sourceId)
-                    ?.items
-                    ?.any { it.name.contains(searchQuery, ignoreCase = true) } == true
-        }
-    }
-
-    private fun matchesDateFilter(dateMillis: Long, now: Long): Boolean {
-        if (dateFilter == DateFilter.ALL) return true
-        val calNow = Calendar.getInstance().apply { timeInMillis = now }
-        val calItem = Calendar.getInstance().apply { timeInMillis = dateMillis }
-        return when (dateFilter) {
-            DateFilter.DAILY ->
-                calNow.get(Calendar.YEAR) == calItem.get(Calendar.YEAR) &&
-                    calNow.get(Calendar.DAY_OF_YEAR) == calItem.get(Calendar.DAY_OF_YEAR)
-            DateFilter.WEEKLY -> {
-                val weekAgo = Calendar.getInstance().apply {
-                    timeInMillis = now
-                    add(Calendar.DAY_OF_YEAR, -7)
-                }.timeInMillis
-                dateMillis >= weekAgo
-            }
-            DateFilter.MONTHLY ->
-                calNow.get(Calendar.YEAR) == calItem.get(Calendar.YEAR) &&
-                    calNow.get(Calendar.MONTH) == calItem.get(Calendar.MONTH)
-            DateFilter.ALL -> true
         }
     }
 
     private fun showEntryDetails(entry: HistoryEntry) {
-        if (entry.type == HistoryType.SALE) {
-            val sale = viewModel.getSale(entry.sourceId) ?: return
-            val dialogView = layoutInflater.inflate(R.layout.dialog_sale_details, null)
-            dialogView.findViewById<TextView>(R.id.tv_detail_customer).text = sale.customerName
-            dialogView.findViewById<TextView>(R.id.tv_detail_date).text =
-                DateFormatUtils.format(sale.dateMillis)
-            dialogView.findViewById<TextView>(R.id.tv_detail_items).text = sale.itemsDescription
-            dialogView.findViewById<TextView>(R.id.tv_detail_amounts).text = buildString {
-                appendLine("${getString(R.string.label_selling_price)}: ${MoneyFormat.rs(sale.sellingPrice)}")
-                appendLine("${getString(R.string.label_received)}: ${MoneyFormat.rs(sale.receivedAmount)}")
-                appendLine("${getString(R.string.label_remaining)}: ${MoneyFormat.rs(sale.remainingAmount)}")
-                append("${getString(R.string.label_profit)}: ${MoneyFormat.rs(sale.profit)}")
+        viewLifecycleOwner.lifecycleScope.launch {
+            if (entry.type == HistoryType.SALE) {
+                val sale = viewModel.loadSale(entry.sourceId) ?: return@launch
+                val dialogView = layoutInflater.inflate(R.layout.dialog_sale_details, null)
+                dialogView.findViewById<TextView>(R.id.tv_detail_customer).text = sale.customerName
+                dialogView.findViewById<TextView>(R.id.tv_detail_date).text =
+                    DateFormatUtils.format(sale.createdAt)
+                dialogView.findViewById<TextView>(R.id.tv_detail_items).text = sale.itemsDescription
+                dialogView.findViewById<TextView>(R.id.tv_detail_amounts).text = buildString {
+                    appendLine("${getString(R.string.label_selling_price)}: ${MoneyFormat.rs(sale.sellingPrice)}")
+                    appendLine("${getString(R.string.label_received)}: ${MoneyFormat.rs(sale.receivedAmount)}")
+                    appendLine("${getString(R.string.label_remaining)}: ${MoneyFormat.rs(sale.remainingAmount)}")
+                    append("${getString(R.string.label_profit)}: ${MoneyFormat.rs(sale.profit)}")
+                }
+                val status = dialogView.findViewById<TextView>(R.id.tv_detail_status)
+                status.text = if (sale.isPending) {
+                    getString(R.string.status_pending)
+                } else {
+                    getString(R.string.status_clear)
+                }
+                AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.sale_details_title)
+                    .setView(dialogView)
+                    .setPositiveButton(R.string.close, null)
+                    .show()
+            } else {
+                val purchase = viewModel.loadPurchase(entry.sourceId) ?: return@launch
+                val dialogView = layoutInflater.inflate(R.layout.dialog_purchase_details, null)
+                dialogView.findViewById<TextView>(R.id.tv_detail_purchase_title).text = purchase.title
+                dialogView.findViewById<TextView>(R.id.tv_detail_purchase_date).text =
+                    DateFormatUtils.format(purchase.createdAt)
+                dialogView.findViewById<TextView>(R.id.tv_detail_purchase_items).text =
+                    purchase.itemsSummary
+                dialogView.findViewById<TextView>(R.id.tv_detail_purchase_total).text =
+                    "Total: ${MoneyFormat.rs(purchase.totalAmount)}"
+                AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.purchase_details_title)
+                    .setView(dialogView)
+                    .setPositiveButton(R.string.close, null)
+                    .show()
             }
-            val status = dialogView.findViewById<TextView>(R.id.tv_detail_status)
-            status.text = if (sale.isPending) getString(R.string.status_pending) else getString(R.string.status_clear)
-            AlertDialog.Builder(requireContext())
-                .setTitle(R.string.sale_details_title)
-                .setView(dialogView)
-                .setPositiveButton(R.string.close, null)
-                .show()
-        } else {
-            val purchase = viewModel.getPurchase(entry.sourceId) ?: return
-            val dialogView = layoutInflater.inflate(R.layout.dialog_purchase_details, null)
-            dialogView.findViewById<TextView>(R.id.tv_detail_purchase_title).text = purchase.title
-            dialogView.findViewById<TextView>(R.id.tv_detail_purchase_date).text =
-                DateFormatUtils.format(purchase.dateMillis)
-            dialogView.findViewById<TextView>(R.id.tv_detail_purchase_items).text = purchase.itemsSummary
-            dialogView.findViewById<TextView>(R.id.tv_detail_purchase_total).text =
-                "Total: ${MoneyFormat.rs(purchase.totalAmount)}"
-            AlertDialog.Builder(requireContext())
-                .setTitle(R.string.purchase_details_title)
-                .setView(dialogView)
-                .setPositiveButton(R.string.close, null)
-                .show()
         }
     }
 }

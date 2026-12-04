@@ -1,0 +1,17 @@
+package com.example.khata.data.local.entity
+
+import androidx.room.Entity
+import androidx.room.Index
+import androidx.room.PrimaryKey
+
+@Entity(
+    tableName = "purchases",
+    indices = [Index(value = ["createdAt"])]
+)
+data class PurchaseEntity(
+    @PrimaryKey(autoGenerate = true)
+    val id: Long = 0L,
+    val title: String,
+    val createdAt: Long,
+    val updatedAt: Long
+)

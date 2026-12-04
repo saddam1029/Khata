@@ -10,7 +10,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.khata.R
-import com.example.khata.data.Purchase
+import com.example.khata.domain.model.Purchase
 import com.example.khata.util.DateFormatUtils
 import com.example.khata.util.MoneyFormat
 
@@ -51,7 +51,7 @@ class PurchaseAdapter(
         fun bind(purchase: Purchase) {
             val context = itemView.context
             title.text = purchase.title
-            date.text = DateFormatUtils.format(purchase.dateMillis)
+            date.text = DateFormatUtils.format(purchase.createdAt)
             itemsCount.text = context.getString(R.string.label_items_count, purchase.itemCount)
             summary.text = purchase.itemsSummary
             total.text = "Total: ${MoneyFormat.rs(purchase.totalAmount)}"
