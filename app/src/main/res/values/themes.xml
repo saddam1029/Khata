@@ -37,7 +37,6 @@
         <item name="floatingActionButtonStyle">@style/Widget.Khata.Fab</item>
         <item name="extendedFloatingActionButtonStyle">@style/Widget.Khata.ExtendedFab</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Khata.Dialog</item>
-        <item name="alertDialogTheme">@style/ThemeOverlay.Khata.Dialog</item>
         <item name="android:windowAnimationStyle">@style/Animation.Khata.Activity</item>
         <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Khata.Small</item>
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Khata.Medium</item>

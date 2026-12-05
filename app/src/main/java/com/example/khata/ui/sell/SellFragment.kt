@@ -9,7 +9,6 @@ import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -24,6 +23,7 @@ import com.example.khata.presentation.sell.SellViewModel
 import com.example.khata.util.PdfExportHelper
 import com.example.khata.util.applyScreenInsets
 import com.example.khata.util.PdfReportGenerator
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.textfield.TextInputEditText
@@ -139,7 +139,7 @@ class SellFragment : Fragment(), SaleAdapter.Listener {
     }
 
     override fun onDelete(sale: Sale) {
-        AlertDialog.Builder(requireContext())
+        MaterialAlertDialogBuilder(requireContext())
             .setTitle(R.string.delete_sale_title)
             .setMessage(R.string.delete_sale_message)
             .setPositiveButton(R.string.delete) { _, _ -> viewModel.delete(sale.id) }

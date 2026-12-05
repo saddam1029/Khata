@@ -8,7 +8,6 @@ import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.viewModels
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import com.example.khata.util.applyScreenInsets
@@ -21,6 +20,7 @@ import com.example.khata.R
 import com.example.khata.domain.model.DeletedItem
 import com.example.khata.presentation.account.DeletedItemsViewModel
 import com.example.khata.presentation.common.khataFactory
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 
 class DeletedItemsActivity : AppCompatActivity() {
@@ -57,7 +57,7 @@ class DeletedItemsActivity : AppCompatActivity() {
     }
 
     private fun showRecoverDialog(item: DeletedItem) {
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle(R.string.deleted_item_dialog_title)
             .setMessage(R.string.deleted_item_dialog_message)
             .setNegativeButton(R.string.cancel, null)

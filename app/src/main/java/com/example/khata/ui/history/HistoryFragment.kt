@@ -7,7 +7,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -27,6 +26,7 @@ import com.example.khata.util.DateFormatUtils
 import com.example.khata.util.applyScreenInsets
 import com.example.khata.util.MoneyFormat
 import com.google.android.material.chip.ChipGroup
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.textfield.TextInputEditText
 import kotlinx.coroutines.launch
@@ -129,7 +129,7 @@ class HistoryFragment : Fragment() {
                     purchase.itemsSummary
                 dialogView.findViewById<TextView>(R.id.tv_detail_purchase_total).text =
                     "Total: ${MoneyFormat.rs(purchase.totalAmount)}"
-                AlertDialog.Builder(requireContext())
+                MaterialAlertDialogBuilder(requireContext())
                     .setTitle(R.string.purchase_details_title)
                     .setView(dialogView)
                     .setPositiveButton(R.string.close, null)

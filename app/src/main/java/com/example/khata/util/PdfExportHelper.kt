@@ -11,9 +11,9 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.core.content.FileProvider
 import com.example.khata.R
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
@@ -25,7 +25,7 @@ object PdfExportHelper {
         pdf: PdfReportGenerator.GeneratedPdf,
         fileName: String
     ) {
-        AlertDialog.Builder(context)
+        MaterialAlertDialogBuilder(context)
             .setTitle(R.string.pdf_export_title)
             .setMessage(R.string.pdf_export_message)
             .setPositiveButton(R.string.share_pdf) { _, _ ->
