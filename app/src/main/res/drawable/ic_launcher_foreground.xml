@@ -4,16 +4,17 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Same ledger as the splash mark: dark bookcloth, brass spine, cream lines. -->
     <path
-        android:fillColor="#FFF7F3EA"
+        android:fillColor="#FF163E3A"
         android:pathData="M34,30h28c2.4,0 4.4,2 4.4,4.4v40.2c0,2.4 -2,4.4 -4.4,4.4H34c-2.4,0 -4.4,-2 -4.4,-4.4V34.4c0,-2.4 2,-4.4 4.4,-4.4z" />
     <path
         android:fillColor="#FFC6A15A"
         android:pathData="M62,30h12c2.4,0 4.4,2 4.4,4.4v40.2c0,2.4 -2,4.4 -4.4,4.4H62V30z" />
     <path
-        android:fillColor="#FF163E3A"
+        android:fillColor="#FFFCF7"
         android:pathData="M40,44h16v2.4H40zM40,52h16v2.4H40zM40,60h11v2.4H40z" />
     <path
-        android:fillColor="#FFF7F3EA"
+        android:fillColor="#FFFCF7"
         android:pathData="M66,44h2.2v22H66z" />
 </vector>
