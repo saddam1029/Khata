@@ -55,7 +55,11 @@ class SaleFormActivity : AppCompatActivity() {
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.sale_form_root)) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.updatePadding(top = bars.top, bottom = bars.bottom)
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            view.updatePadding(
+                top = bars.top,
+                bottom = maxOf(bars.bottom, ime.bottom)
+            )
             insets
         }
 

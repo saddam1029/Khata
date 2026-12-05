@@ -84,6 +84,8 @@
     <string name="pdf_export_title">Export PDF</string>
     <string name="pdf_export_message">Save the report to your device or share it with another app.</string>
     <string name="pdf_saved_downloads">PDF saved to Downloads</string>
+    <string name="open_pdf">Open PDF</string>
+    <string name="pdf_no_viewer">No PDF viewer app found. The PDF was saved and can be opened from Downloads.</string>
     <string name="pdf_empty_sales">No sales to export</string>
     <string name="pdf_empty_purchases">No purchases to export</string>
 
