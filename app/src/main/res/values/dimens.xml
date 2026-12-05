@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="page_gutter">@dimen/_16sdp</dimen>
+    <dimen name="section_gap">@dimen/_20sdp</dimen>
+    <dimen name="sheet_padding">@dimen/_16sdp</dimen>
+    <dimen name="screen_top_gap">@dimen/_8sdp</dimen>
+    <dimen name="card_radius">10dp</dimen>
+    <dimen name="control_radius">8dp</dimen>
+    <dimen name="hero_radius">14dp</dimen>
+    <dimen name="list_gap">@dimen/_8sdp</dimen>
+    <dimen name="toolbar_height">@dimen/_48sdp</dimen>
+</resources>

@@ -11,20 +11,15 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/toolbar_height"
         android:gravity="center_vertical"
-        android:o lrientation="horizontal"
-        android:pad 002
-        dingHorizontal="@dimen/_12sdp"
-        android:paddingVertical="@dimen/_12sdp">
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/page_gutter">
 
         <ImageButton
             android:id="@+id/btn_sale_form_back"
-            android:layout_width="@dimen/_40sdp"
-            android:layout_height="@dimen/_40sdp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            style="@style/Widget.Khata.IconButton"
             android:contentDescription="@string/cd_back"
-            android:padding="@dimen/_8sdp"
             android:src="@drawable/ic_back" />
 
         <TextView
@@ -33,11 +28,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_4sdp"
             android:layout_weight="1"
-            android:fontFamily="sans-serif-medium"
             android:text="@string/add_sale"
-            android:textColor="@color/text_primary"
-            android:textSize="@dimen/_18ssp"
-            android:textStyle="bold" />
+            android:textAppearance="@style/TextAppearance.Khata.Title" />
     </LinearLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -49,7 +41,7 @@
         android:fillViewport="true"
         android:isScrollContainer="true"
         android:overScrollMode="ifContentScrolls"
-        android:paddingHorizontal="@dimen/_16sdp"
+        android:paddingHorizontal="@dimen/page_gutter"
         android:paddingBottom="@dimen/_16sdp"
         android:scrollbars="vertical">
 
@@ -57,59 +49,48 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
+            android:paddingTop="@dimen/_8sdp"
             android:paddingBottom="@dimen/_8sdp">
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_customer_name"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.Khata.Input"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/label_customer_name"
-                app:boxCornerRadiusBottomEnd="@dimen/_12sdp"
-                app:boxCornerRadiusBottomStart="@dimen/_12sdp"
-                app:boxCornerRadiusTopEnd="@dimen/_12sdp"
-                app:boxCornerRadiusTopStart="@dimen/_12sdp">
+                android:hint="@string/label_customer_name">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_customer_name"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textPersonName"
-                    android:textSize="@dimen/_13ssp" />
+                    android:inputType="textPersonName|textCapWords"
+                    android:textSize="@dimen/_14ssp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_items_description"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.Khata.Input"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_12sdp"
-                android:hint="@string/label_kapray_detail"
-                app:boxCornerRadiusBottomEnd="@dimen/_12sdp"
-                app:boxCornerRadiusBottomStart="@dimen/_12sdp"
-                app:boxCornerRadiusTopEnd="@dimen/_12sdp"
-                app:boxCornerRadiusTopStart="@dimen/_12sdp">
+                android:hint="@string/label_kapray_detail">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/et_items_description"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textMultiLine"
+                    android:inputType="textMultiLine|textCapSentences"
                     android:minLines="2"
-                    android:textSize="@dimen/_13ssp" />
+                    android:textSize="@dimen/_14ssp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_total_cost"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.Khata.Input"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_12sdp"
                 android:hint="@string/label_total_cost_hint"
-                app:boxCornerRadiusBottomEnd="@dimen/_12sdp"
-                app:boxCornerRadiusBottomStart="@dimen/_12sdp"
-                app:boxCornerRadiusTopEnd="@dimen/_12sdp"
-                app:boxCornerRadiusTopStart="@dimen/_12sdp"
                 app:prefixText="Rs. ">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -117,20 +98,16 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="numberDecimal"
-                    android:textSize="@dimen/_13ssp" />
+                    android:textSize="@dimen/_14ssp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_selling_price"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.Khata.Input"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_12sdp"
                 android:hint="@string/label_selling_price_hint"
-                app:boxCornerRadiusBottomEnd="@dimen/_12sdp"
-                app:boxCornerRadiusBottomStart="@dimen/_12sdp"
-                app:boxCornerRadiusTopEnd="@dimen/_12sdp"
-                app:boxCornerRadiusTopStart="@dimen/_12sdp"
                 app:prefixText="Rs. ">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -138,20 +115,16 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="numberDecimal"
-                    android:textSize="@dimen/_13ssp" />
+                    android:textSize="@dimen/_14ssp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_received_amount"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.Khata.Input"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_12sdp"
                 android:hint="@string/label_received_hint"
-                app:boxCornerRadiusBottomEnd="@dimen/_12sdp"
-                app:boxCornerRadiusBottomStart="@dimen/_12sdp"
-                app:boxCornerRadiusTopEnd="@dimen/_12sdp"
-                app:boxCornerRadiusTopStart="@dimen/_12sdp"
                 app:prefixText="Rs. ">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -159,93 +132,108 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="numberDecimal"
-                    android:textSize="@dimen/_13ssp" />
+                    android:textSize="@dimen/_14ssp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_16sdp"
-                app:cardBackgroundColor="@color/surface_variant"
-                app:cardCornerRadius="@dimen/_12sdp"
-                app:cardElevation="0dp"
-                app:strokeWidth="0dp">
+                app:cardBackgroundColor="@color/surface"
+                app:strokeColor="@color/outline">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal"
                     android:padding="@dimen/_14sdp">
 
-                    <TextView
-                        android:layout_width="match_parent"
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="@string/calculated_remaining"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="@dimen/_11ssp" />
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingEnd="@dimen/_8sdp">
 
-                    <TextView
-                        android:id="@+id/tv_calculated_remaining"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_4sdp"
-                        android:fontFamily="sans-serif-medium"
-                        android:textColor="@color/warning"
-                        android:textSize="@dimen/_16ssp"
-                        android:textStyle="bold"
-                        tools:text="Rs. 3,000" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/label_remaining"
+                            android:textAppearance="@style/TextAppearance.Khata.Label" />
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_12sdp"
-                        android:text="@string/calculated_profit"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="@dimen/_11ssp" />
+                        <TextView
+                            android:id="@+id/tv_calculated_remaining"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:textAppearance="@style/TextAppearance.Khata.Amount"
+                            android:textColor="@color/warning"
+                            android:textSize="@dimen/_16ssp"
+                            tools:text="Rs. 3,000" />
+                    </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/tv_calculated_profit"
-                        android:layout_width="match_parent"
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="@color/divider" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_4sdp"
-                        android:fontFamily="sans-serif-medium"
-                        android:textColor="@color/success"
-                        android:textSize="@dimen/_16ssp"
-                        android:textStyle="bold"
-                        tools:text="Rs. 3,000" />
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingStart="@dimen/_12sdp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/calculated_profit"
+                            android:textAppearance="@style/TextAppearance.Khata.Label" />
+
+                        <TextView
+                            android:id="@+id/tv_calculated_profit"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:textAppearance="@style/TextAppearance.Khata.Amount"
+                            android:textColor="@color/success"
+                            android:textSize="@dimen/_16ssp"
+                            tools:text="Rs. 3,000" />
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@color/surface"
         android:orientation="horizontal"
-        android:padding="@dimen/_16sdp"
-        android:weightSum="2">
+        android:padding="@dimen/page_gutter">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_cancel_sale"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/Widget.Khata.SecondaryButton"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/_8sdp"
             android:layout_weight="1"
-            android:text="@string/cancel"
-            android:textColor="@color/primary"
-            app:cornerRadius="@dimen/_12sdp"
-            app:strokeColor="@color/primary" />
+            android:text="@string/cancel" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_save_sale"
+            style="@style/Widget.Khata.PrimaryButton"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_8sdp"
-            android:layout_weight="1"
-            android:backgroundTint="@color/primary"
-            android:text="@string/save_sale"
-            android:textColor="@color/white"
-            app:cornerRadius="@dimen/_12sdp" />
+            android:layout_weight="1.4"
+            android:text="@string/save_sale" />
     </LinearLayout>
 </LinearLayout>

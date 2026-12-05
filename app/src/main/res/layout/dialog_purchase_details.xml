@@ -4,16 +4,15 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="@dimen/_20sdp">
+    android:paddingHorizontal="@dimen/_4sdp"
+    android:paddingTop="@dimen/_4sdp"
+    android:paddingBottom="@dimen/_8sdp">
 
     <TextView
         android:id="@+id/tv_detail_purchase_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="sans-serif-medium"
-        android:textColor="@color/text_primary"
-        android:textSize="@dimen/_16ssp"
-        android:textStyle="bold"
+        android:textAppearance="@style/TextAppearance.Khata.Title"
         tools:text="Purchase #001" />
 
     <TextView
@@ -21,8 +20,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_4sdp"
-        android:textColor="@color/text_secondary"
-        android:textSize="@dimen/_12ssp"
+        android:textAppearance="@style/TextAppearance.Khata.Caption"
         tools:text="01 Dec 2026" />
 
     <TextView
@@ -31,18 +29,21 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_12sdp"
         android:lineSpacingExtra="@dimen/_4sdp"
-        android:textColor="@color/text_primary"
-        android:textSize="@dimen/_13ssp"
+        android:textAppearance="@style/TextAppearance.Khata.Body"
         tools:text="Khaddad Suit – 10 pieces – Rs. 23,000" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:background="@color/divider" />
 
     <TextView
         android:id="@+id/tv_detail_purchase_total"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_12sdp"
-        android:fontFamily="sans-serif-medium"
+        android:textAppearance="@style/TextAppearance.Khata.Amount"
         android:textColor="@color/primary"
-        android:textSize="@dimen/_14ssp"
-        android:textStyle="bold"
         tools:text="Total: Rs. 32,000" />
 </LinearLayout>

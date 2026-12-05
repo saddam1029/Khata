@@ -5,11 +5,9 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageButton
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updatePadding
 import com.example.khata.R
+import com.example.khata.util.applyScreenInsets
 
 class LanguageActivity : AppCompatActivity() {
 
@@ -18,11 +16,7 @@ class LanguageActivity : AppCompatActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_language)
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.language_root)) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.updatePadding(top = bars.top, bottom = bars.bottom)
-            insets
-        }
+        findViewById<android.view.View>(R.id.language_root).applyScreenInsets(padBottom = true)
 
         findViewById<ImageButton>(R.id.btn_language_back).setOnClickListener { finish() }
     }

@@ -82,6 +82,7 @@ class MainActivity : AppCompatActivity() {
     private fun switchFragment(target: Fragment) {
         if (target == activeFragment) return
         supportFragmentManager.beginTransaction()
+            .setCustomAnimations(R.anim.fade_in, R.anim.fade_out)
             .hide(activeFragment)
             .show(target)
             .commit()

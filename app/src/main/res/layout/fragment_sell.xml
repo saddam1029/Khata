@@ -12,23 +12,19 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:paddingHorizontal="@dimen/_16sdp"
-        android:paddingTop="@dimen/_8sdp">
+        android:paddingHorizontal="@dimen/page_gutter">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingVertical="@dimen/_8sdp">
+            android:minHeight="@dimen/toolbar_height">
 
             <TextView
                 android:id="@+id/tv_sell_title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-medium"
                 android:text="@string/sell_title"
-                android:textColor="@color/primary"
-                android:textSize="@dimen/_22ssp"
-                android:textStyle="bold"
+                android:textAppearance="@style/TextAppearance.Khata.Screen"
                 app:layout_constraintEnd_toStartOf="@+id/btn_export_sales_pdf"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -39,19 +35,17 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_2sdp"
                 android:text="@string/sell_subtitle"
-                android:textColor="@color/text_secondary"
-                android:textSize="@dimen/_12ssp"
+                android:textAppearance="@style/TextAppearance.Khata.Caption"
                 app:layout_constraintEnd_toStartOf="@+id/btn_export_sales_pdf"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tv_sell_title" />
 
             <ImageButton
                 android:id="@+id/btn_export_sales_pdf"
+                style="@style/Widget.Khata.IconButton.Surface"
                 android:layout_width="@dimen/_40sdp"
                 android:layout_height="@dimen/_40sdp"
-                android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/cd_pdf"
-                android:padding="@dimen/_8sdp"
                 android:src="@drawable/ic_pdf"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -60,19 +54,12 @@
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/til_search_sales"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+            style="@style/Widget.Khata.Input.Dense"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_8sdp"
             android:hint="@string/search_sales_hint"
-            app:boxCornerRadiusBottomEnd="@dimen/_12sdp"
-            app:boxCornerRadiusBottomStart="@dimen/_12sdp"
-            app:boxCornerRadiusTopEnd="@dimen/_12sdp"
-            app:boxCornerRadiusTopStart="@dimen/_12sdp"
-            app:boxStrokeColor="@color/outline"
-            app:endIconDrawable="@drawable/ic_search"
-            app:endIconMode="custom"
-            app:hintTextColor="@color/text_secondary">
+            app:startIconDrawable="@drawable/ic_search">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/et_search_sales"
@@ -81,25 +68,20 @@
                 android:imeOptions="actionSearch"
                 android:inputType="text"
                 android:maxLines="1"
-                android:textColor="@color/text_primary"
                 android:textSize="@dimen/_13ssp" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.tabs.TabLayout
             android:id="@+id/tab_sell_status"
+            style="@style/Widget.Khata.TabLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_8sdp"
-            android:background="@color/background"
-            app:tabIndicatorColor="@color/primary"
-            app:tabIndicatorFullWidth="false"
-            app:tabSelectedTextColor="@color/primary"
-            app:tabTextColor="@color/text_secondary" />
+            android:layout_marginTop="@dimen/_4sdp" />
 
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginTop="@dimen/_4sdp"
             android:layout_weight="1">
 
             <androidx.recyclerview.widget.RecyclerView
@@ -107,34 +89,30 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:paddingBottom="@dimen/_72sdp"
+                android:paddingTop="@dimen/_8sdp"
+                android:paddingBottom="@dimen/_80sdp"
                 tools:listitem="@layout/item_sale" />
 
             <TextView
                 android:id="@+id/tv_sales_empty"
+                style="@style/Widget.Khata.Empty"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginHorizontal="@dimen/_16sdp"
-                android:background="@drawable/bg_empty_state"
-                android:gravity="center"
-                android:padding="@dimen/_24sdp"
                 android:text="@string/empty_pending_sales"
-                android:textColor="@color/text_secondary"
-                android:textSize="@dimen/_13ssp"
                 android:visibility="gone" />
         </FrameLayout>
     </LinearLayout>
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fab_add_sale"
+        style="@style/Widget.Khata.ExtendedFab"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="@dimen/_16sdp"
         android:contentDescription="@string/add_sale"
-        android:src="@drawable/ic_add"
-        app:backgroundTint="@color/primary"
-        app:tint="@color/white" />
+        android:text="@string/add_sale"
+        app:icon="@drawable/ic_add" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

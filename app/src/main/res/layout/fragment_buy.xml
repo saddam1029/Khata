@@ -12,23 +12,19 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:paddingHorizontal="@dimen/_16sdp"
-        android:paddingTop="@dimen/_8sdp">
+        android:paddingHorizontal="@dimen/page_gutter">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_8sdp">
+            android:minHeight="@dimen/toolbar_height">
 
             <TextView
                 android:id="@+id/tv_buy_title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-medium"
                 android:text="@string/buy_title"
-                android:textColor="@color/primary"
-                android:textSize="@dimen/_22ssp"
-                android:textStyle="bold"
+                android:textAppearance="@style/TextAppearance.Khata.Screen"
                 app:layout_constraintEnd_toStartOf="@+id/btn_export_purchases_pdf"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -39,19 +35,17 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_2sdp"
                 android:text="@string/buy_subtitle"
-                android:textColor="@color/text_secondary"
-                android:textSize="@dimen/_12ssp"
+                android:textAppearance="@style/TextAppearance.Khata.Caption"
                 app:layout_constraintEnd_toStartOf="@+id/btn_export_purchases_pdf"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tv_buy_title" />
 
             <ImageButton
                 android:id="@+id/btn_export_purchases_pdf"
+                style="@style/Widget.Khata.IconButton.Surface"
                 android:layout_width="@dimen/_40sdp"
                 android:layout_height="@dimen/_40sdp"
-                android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/cd_pdf"
-                android:padding="@dimen/_8sdp"
                 android:src="@drawable/ic_pdf"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -61,7 +55,7 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="@dimen/_16sdp"
+            android:layout_marginTop="@dimen/_8sdp"
             android:layout_weight="1">
 
             <androidx.recyclerview.widget.RecyclerView
@@ -69,35 +63,30 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:paddingBottom="@dimen/_72sdp"
+                android:paddingTop="@dimen/_4sdp"
+                android:paddingBottom="@dimen/_80sdp"
                 tools:listitem="@layout/item_purchase" />
 
             <TextView
                 android:id="@+id/tv_purchases_empty"
+                style="@style/Widget.Khata.Empty"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:background="@drawable/bg_empty_state"
-                android:gravity="center"
-                android:padding="@dimen/_24sdp"
                 android:text="@string/empty_purchases"
-                android:textColor="@color/text_secondary"
-                android:textSize="@dimen/_13ssp"
                 android:visibility="gone" />
         </FrameLayout>
     </LinearLayout>
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fab_add_purchase"
+        style="@style/Widget.Khata.ExtendedFab"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="@dimen/_16sdp"
         android:contentDescription="@string/add_purchase"
         android:text="@string/add_purchase"
-        android:textColor="@color/white"
-        app:backgroundTint="@color/primary"
-        app:icon="@drawable/ic_add"
-        app:iconTint="@color/white" />
+        app:icon="@drawable/ic_add" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

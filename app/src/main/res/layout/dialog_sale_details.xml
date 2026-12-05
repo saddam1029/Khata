@@ -4,16 +4,15 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="@dimen/_20sdp">
+    android:paddingHorizontal="@dimen/_4sdp"
+    android:paddingTop="@dimen/_4sdp"
+    android:paddingBottom="@dimen/_8sdp">
 
     <TextView
         android:id="@+id/tv_detail_customer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="sans-serif-medium"
-        android:textColor="@color/text_primary"
-        android:textSize="@dimen/_16ssp"
-        android:textStyle="bold"
+        android:textAppearance="@style/TextAppearance.Khata.Title"
         tools:text="Ayesha" />
 
     <TextView
@@ -21,8 +20,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_4sdp"
-        android:textColor="@color/text_secondary"
-        android:textSize="@dimen/_12ssp"
+        android:textAppearance="@style/TextAppearance.Khata.Caption"
         tools:text="03 Dec 2026" />
 
     <TextView
@@ -30,9 +28,15 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_12sdp"
-        android:textColor="@color/text_primary"
-        android:textSize="@dimen/_13ssp"
+        android:lineSpacingExtra="@dimen/_2sdp"
+        android:textAppearance="@style/TextAppearance.Khata.Body"
         tools:text="Embroidered lawn suit" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:background="@color/divider" />
 
     <TextView
         android:id="@+id/tv_detail_amounts"
@@ -40,9 +44,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_12sdp"
         android:lineSpacingExtra="@dimen/_4sdp"
-        android:textColor="@color/text_primary"
-        android:textSize="@dimen/_13ssp"
-        tools:text="Selling: Rs. 8,000\nReceived: Rs. 5,000" />
+        android:textAppearance="@style/TextAppearance.Khata.Body"
+        tools:text="Selling: Rs. 8,000" />
 
     <TextView
         android:id="@+id/tv_detail_status"
@@ -52,7 +55,7 @@
         android:background="@drawable/bg_status_pending"
         android:paddingHorizontal="@dimen/_8sdp"
         android:paddingVertical="@dimen/_3sdp"
+        android:textAppearance="@style/TextAppearance.Khata.Label"
         android:textColor="@color/warning"
-        android:textSize="@dimen/_11ssp"
         tools:text="Pending" />
 </LinearLayout>

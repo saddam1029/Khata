@@ -1,5 +1,6 @@
 package com.example.khata.ui.sell
 
+import android.content.res.ColorStateList
 import android.graphics.Paint
 import android.view.LayoutInflater
 import android.view.View
@@ -71,20 +72,22 @@ class SaleAdapter(
                 customerName.paintFlags = customerName.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
             }
 
+            val accentColor = if (sale.isPending) R.color.warning else R.color.success
+            accent.backgroundTintList = ColorStateList.valueOf(
+                ContextCompat.getColor(context, accentColor)
+            )
+            card.strokeColor = ContextCompat.getColor(context, R.color.outline)
+
             if (sale.isPending) {
-                accent.setBackgroundColor(ContextCompat.getColor(context, R.color.warning))
                 paymentStatus.text = context.getString(R.string.status_pending)
                 paymentStatus.setBackgroundResource(R.drawable.bg_status_pending)
                 paymentStatus.setTextColor(ContextCompat.getColor(context, R.color.warning))
                 remainingAmount.setTextColor(ContextCompat.getColor(context, R.color.warning))
-                card.strokeColor = ContextCompat.getColor(context, R.color.warning_container)
             } else {
-                accent.setBackgroundColor(ContextCompat.getColor(context, R.color.success))
                 paymentStatus.text = context.getString(R.string.status_clear)
                 paymentStatus.setBackgroundResource(R.drawable.bg_status_clear)
                 paymentStatus.setTextColor(ContextCompat.getColor(context, R.color.success))
                 remainingAmount.setTextColor(ContextCompat.getColor(context, R.color.success))
-                card.strokeColor = ContextCompat.getColor(context, R.color.success_container)
             }
 
             itemView.setOnClickListener { listener.onItemClick(sale) }

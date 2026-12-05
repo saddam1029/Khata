@@ -10,10 +10,8 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updatePadding
+import com.example.khata.util.applyScreenInsets
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -53,15 +51,8 @@ class SaleFormActivity : AppCompatActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_sale_form)
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.sale_form_root)) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
-            view.updatePadding(
-                top = bars.top,
-                bottom = maxOf(bars.bottom, ime.bottom)
-            )
-            insets
-        }
+        findViewById<android.view.View>(R.id.sale_form_root)
+            .applyScreenInsets(padBottom = true, includeIme = true)
 
         bindViews()
         val saleId = intent.getLongExtra(EXTRA_SALE_ID, -1L)

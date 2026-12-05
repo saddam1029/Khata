@@ -66,7 +66,7 @@ class HistoryAdapter(
                 type.text = context.getString(R.string.type_purchase)
                 icon.setImageResource(R.drawable.ic_buy)
                 iconContainer.setBackgroundResource(R.drawable.bg_chip_purchases)
-                status.setBackgroundResource(R.drawable.bg_status_clear)
+                status.setBackgroundResource(R.drawable.bg_status_neutral)
                 status.setTextColor(ContextCompat.getColor(context, R.color.primary))
             }
 

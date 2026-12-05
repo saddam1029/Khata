@@ -136,6 +136,10 @@
     <string name="account_title">Account</string>
     <string name="account_subtitle">Manage preferences and recovery</string>
     <string name="account_placeholder_info">Business account settings</string>
+    <string name="account_language_hint">English</string>
+    <string name="account_deleted_hint">Recover records within 30 days</string>
+    <string name="account_google_hint">Sync is coming soon</string>
+    <string name="cd_open">Open</string>
     <string name="menu_language">Language</string>
     <string name="menu_deleted_items">Deleted Items</string>
     <string name="menu_add_account">Add Account</string>

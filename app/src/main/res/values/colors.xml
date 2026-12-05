@@ -1,45 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand -->
-    <color name="primary">#7A5568</color>
-    <color name="primary_dark">#5E3F4E</color>
-    <color name="primary_light">#A67C8C</color>
+    <!-- Ink, warm paper, and bookcloth. One accent, used with restraint. -->
+    <color name="primary">#163E3A</color>
+    <color name="primary_dark">#0E2A28</color>
+    <color name="primary_light">#3E6B64</color>
     <color name="on_primary">#FFFFFF</color>
 
-    <color name="secondary">#D4A5A5</color>
-    <color name="secondary_container">#F5E6E6</color>
-    <color name="on_secondary_container">#6B4545</color>
+    <color name="secondary">#8A6840</color>
+    <color name="secondary_container">#E5EFEC</color>
+    <color name="on_secondary_container">#143833</color>
 
-    <!-- Surfaces -->
-    <color name="background">#FAF7F5</color>
-    <color name="surface">#FFFFFF</color>
-    <color name="surface_variant">#F3EEEA</color>
-    <color name="outline">#E0D9D5</color>
-    <color name="divider">#EDE7E3</color>
+    <color name="background">#F3F0E8</color>
+    <color name="surface">#FFFCF7</color>
+    <color name="surface_variant">#EAE5DA</color>
+    <color name="outline">#DDD6C8</color>
+    <color name="field_outline">#8E877C</color>
+    <color name="divider">#E6E0D4</color>
 
-    <!-- Text -->
-    <color name="text_primary">#2D2A2B</color>
-    <color name="text_secondary">#8B8589</color>
-    <color name="text_on_primary">#FFFFFF</color>
-    <color name="text_on_primary_muted">#F0E4E9</color>
+    <color name="text_primary">#1C2422</color>
+    <color name="text_secondary">#5E6864</color>
+    <color name="text_on_primary">@color/on_primary</color>
+    <color name="text_on_primary_muted">#C5D6D1</color>
 
-    <!-- Status -->
-    <color name="success">#5D9B7B</color>
-    <color name="success_container">#E8F5EE</color>
-    <color name="warning">#D4A05A</color>
-    <color name="warning_container">#FDF3E3</color>
-    <color name="error">#C26B6B</color>
-    <color name="error_container">#FCEAEA</color>
+    <color name="book_ribbon">#C6A15A</color>
+    <color name="cover_rule">#2C5852</color>
+    <color name="ripple">#1A163E3A</color>
 
-    <!-- Icon chip backgrounds -->
-    <color name="chip_sales">#F3EAF0</color>
-    <color name="chip_received">#E8F5EE</color>
-    <color name="chip_pending">#FDF3E3</color>
-    <color name="chip_purchases">#F5E6E6</color>
+    <color name="success">#1E6A48</color>
+    <color name="success_container">#E4F2EA</color>
+    <color name="warning">#8A5A16</color>
+    <color name="warning_container">#F8F0DC</color>
+    <color name="error">#9C3D40</color>
+    <color name="error_container">#F8E8E6</color>
 
-    <!-- Legacy / system -->
+    <color name="chip_sales">#E5EFEC</color>
+    <color name="chip_received">#E4F2EA</color>
+    <color name="chip_pending">#F8F0DC</color>
+    <color name="chip_purchases">#F3EDE3</color>
+
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="splash_background">#FAF7F5</color>
-    <color name="nav_unselected">#A39A9E</color>
+    <color name="splash_background">@color/background</color>
+    <color name="nav_unselected">#6A746F</color>
 </resources>

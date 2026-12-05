@@ -8,9 +8,6 @@ import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -25,6 +22,7 @@ import com.example.khata.presentation.common.khataFactory
 import com.example.khata.util.DateFormatUtils
 import com.example.khata.util.MoneyFormat
 import com.example.khata.util.PdfExportHelper
+import com.example.khata.util.applyScreenInsets
 import com.example.khata.util.PdfReportGenerator
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import kotlinx.coroutines.Dispatchers
@@ -47,11 +45,7 @@ class BuyFragment : Fragment(), PurchaseAdapter.Listener {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        ViewCompat.setOnApplyWindowInsetsListener(view.findViewById(R.id.buy_root)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.updatePadding(top = systemBars.top)
-            insets
-        }
+        view.findViewById<View>(R.id.buy_root).applyScreenInsets(padBottom = false)
 
         val purchaseAdapter = PurchaseAdapter(this)
         adapter = purchaseAdapter

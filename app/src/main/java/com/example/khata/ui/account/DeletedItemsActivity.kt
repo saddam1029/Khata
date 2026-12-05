@@ -10,10 +10,8 @@ import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updatePadding
+import com.example.khata.util.applyScreenInsets
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -36,11 +34,7 @@ class DeletedItemsActivity : AppCompatActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_deleted_items)
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.deleted_items_root)) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.updatePadding(top = bars.top, bottom = bars.bottom)
-            insets
-        }
+        findViewById<View>(R.id.deleted_items_root).applyScreenInsets(padBottom = true)
 
         findViewById<ImageButton>(R.id.btn_deleted_back).setOnClickListener { finish() }
         emptyView = findViewById(R.id.tv_deleted_empty)

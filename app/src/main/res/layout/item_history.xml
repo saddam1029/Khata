@@ -4,17 +4,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/_10sdp"
-    app:cardBackgroundColor="@color/surface"
-    app:cardCornerRadius="@dimen/_12sdp"
-    app:cardElevation="0dp"
-    app:strokeColor="@color/outline"
-    app:strokeWidth="1dp">
+    android:layout_marginBottom="@dimen/list_gap"
+    android:clickable="true"
+    android:focusable="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="@dimen/_14sdp">
+        android:padding="@dimen/_12sdp">
 
         <FrameLayout
             android:id="@+id/type_icon_container"
@@ -30,7 +27,8 @@
                 android:layout_height="@dimen/_18sdp"
                 android:layout_gravity="center"
                 android:contentDescription="@string/type_sale"
-                android:src="@drawable/ic_sell" />
+                android:src="@drawable/ic_sell"
+                android:tint="@color/primary" />
         </FrameLayout>
 
         <TextView
@@ -38,8 +36,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_12sdp"
-            android:textColor="@color/text_secondary"
-            android:textSize="@dimen/_10ssp"
+            android:textAppearance="@style/TextAppearance.Khata.Label"
             app:layout_constraintStart_toEndOf="@id/type_icon_container"
             app:layout_constraintTop_toTopOf="@id/type_icon_container"
             tools:text="Sale" />
@@ -50,11 +47,10 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_12sdp"
             android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
             android:ellipsize="end"
-            android:fontFamily="sans-serif-medium"
             android:maxLines="1"
-            android:textColor="@color/text_primary"
-            android:textSize="@dimen/_13ssp"
+            android:textAppearance="@style/TextAppearance.Khata.Body"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@+id/tv_history_amount"
             app:layout_constraintStart_toEndOf="@id/type_icon_container"
@@ -65,10 +61,8 @@
             android:id="@+id/tv_history_amount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-medium"
-            android:textColor="@color/text_primary"
+            android:textAppearance="@style/TextAppearance.Khata.Amount"
             android:textSize="@dimen/_13ssp"
-            android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             tools:text="Rs. 8,000" />
@@ -79,8 +73,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_12sdp"
             android:layout_marginTop="@dimen/_6sdp"
-            android:textColor="@color/text_secondary"
-            android:textSize="@dimen/_11ssp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:textAppearance="@style/TextAppearance.Khata.Label"
             app:layout_constraintEnd_toStartOf="@+id/tv_history_status"
             app:layout_constraintStart_toEndOf="@id/type_icon_container"
             app:layout_constraintTop_toBottomOf="@id/type_icon_container"
@@ -92,9 +86,9 @@
             android:layout_height="wrap_content"
             android:background="@drawable/bg_status_pending"
             android:paddingHorizontal="@dimen/_8sdp"
-            android:paddingVertical="@dimen/_3sdp"
+            android:paddingVertical="@dimen/_2sdp"
+            android:textAppearance="@style/TextAppearance.Khata.Label"
             android:textColor="@color/warning"
-            android:textSize="@dimen/_10ssp"
             app:layout_constraintBottom_toBottomOf="@id/tv_history_date"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/tv_history_date"

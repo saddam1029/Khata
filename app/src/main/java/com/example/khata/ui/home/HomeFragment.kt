@@ -5,9 +5,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -20,6 +17,7 @@ import com.example.khata.presentation.common.khataFactory
 import com.example.khata.presentation.home.HomeViewModel
 import com.example.khata.ui.account.AccountActivity
 import com.example.khata.util.MoneyFormat
+import com.example.khata.util.applyScreenInsets
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import kotlinx.coroutines.launch
 
@@ -37,11 +35,7 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        ViewCompat.setOnApplyWindowInsetsListener(view.findViewById(R.id.home_scroll)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.updatePadding(top = systemBars.top)
-            insets
-        }
+        view.findViewById<View>(R.id.home_scroll).applyScreenInsets(padBottom = false)
 
         recentAdapter = RecentSaleAdapter()
         val recycler = view.findViewById<RecyclerView>(R.id.rv_recent_sales)

@@ -4,8 +4,10 @@
     <style name="Base.Theme.Khata" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorPrimaryDark">@color/primary_dark</item>
-        <item name="colorSecondary">@color/secondary</item>
         <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/secondary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_secondary_container</item>
+        <item name="colorSecondary">@color/secondary</item>
         <item name="colorSecondaryContainer">@color/secondary_container</item>
         <item name="colorOnSecondaryContainer">@color/on_secondary_container</item>
         <item name="android:colorBackground">@color/background</item>
@@ -15,20 +17,38 @@
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
         <item name="colorOutline">@color/outline</item>
         <item name="colorError">@color/error</item>
+        <item name="colorErrorContainer">@color/error_container</item>
         <item name="android:statusBarColor">@color/background</item>
         <item name="android:navigationBarColor">@color/surface</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
         <item name="android:windowBackground">@color/background</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="toolbarStyle">@style/Widget.Khata.Toolbar</item>
+        <item name="materialButtonStyle">@style/Widget.Khata.PrimaryButton</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.Khata.SecondaryButton</item>
+        <item name="textInputStyle">@style/Widget.Khata.Input</item>
+        <item name="editTextStyle">@style/Widget.Khata.EditText</item>
+        <item name="materialCardViewStyle">@style/Widget.Khata.Card</item>
+        <item name="bottomNavigationStyle">@style/Widget.Khata.BottomNavigation</item>
+        <item name="tabStyle">@style/Widget.Khata.TabLayout</item>
+        <item name="chipStyle">@style/Widget.Khata.Chip.Filter</item>
+        <item name="floatingActionButtonStyle">@style/Widget.Khata.Fab</item>
+        <item name="extendedFloatingActionButtonStyle">@style/Widget.Khata.ExtendedFab</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Khata.Dialog</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.Khata.Dialog</item>
+        <item name="android:windowAnimationStyle">@style/Animation.Khata.Activity</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Khata.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Khata.Medium</item>
     </style>
 
     <style name="Theme.Khata" parent="Base.Theme.Khata" />
 
-    <!-- Cold-start splash theme (Android 12+ compatible via AndroidX SplashScreen) -->
     <style name="Theme.Khata.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
-        <item name="windowSplashScreenIconBackgroundColor">@color/secondary_container</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/primary</item>
         <item name="postSplashScreenTheme">@style/Theme.Khata</item>
         <item name="android:statusBarColor">@color/splash_background</item>
         <item name="android:navigationBarColor">@color/splash_background</item>

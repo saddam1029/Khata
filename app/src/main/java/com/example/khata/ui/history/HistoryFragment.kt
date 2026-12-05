@@ -8,9 +8,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -27,6 +24,7 @@ import com.example.khata.presentation.history.HistoryTypeFilter
 import com.example.khata.presentation.history.HistoryViewModel
 import com.example.khata.ui.sell.SaleDetailsActivity
 import com.example.khata.util.DateFormatUtils
+import com.example.khata.util.applyScreenInsets
 import com.example.khata.util.MoneyFormat
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.tabs.TabLayout
@@ -48,11 +46,7 @@ class HistoryFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        ViewCompat.setOnApplyWindowInsetsListener(view.findViewById(R.id.history_root)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.updatePadding(top = systemBars.top)
-            insets
-        }
+        view.findViewById<View>(R.id.history_root).applyScreenInsets(padBottom = false)
 
         val historyAdapter = HistoryAdapter { entry -> showEntryDetails(entry) }
         adapter = historyAdapter
