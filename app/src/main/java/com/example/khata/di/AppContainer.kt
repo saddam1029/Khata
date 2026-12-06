@@ -62,7 +62,8 @@ class AppContainer(context: Context) {
     suspend fun purgeExpiredTrashNow() = purgeExpiredTrash()
 
     init {
-        KhataDatabase.seedInBackground(database, applicationScope)
+        // Fresh installs start with an empty database. Do not insert sample data.
+        // Existing user databases are opened as-is; only expired trash is purged.
         applicationScope.launch {
             purgeExpiredTrashNow()
         }

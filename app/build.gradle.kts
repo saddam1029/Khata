@@ -19,11 +19,35 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Makes assembleRelease produce an installable APK for local testing.
+    // For Play Store, replace this with your upload keystore via
+    // Android Studio > Generate Signed Bundle / APK (or a release signingConfig).
+    signingConfigs {
+        create("release") {
+            val debugSigning = signingConfigs.getByName("debug")
+            storeFile = debugSigning.storeFile
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
+        debug {
+            optimization {
+                enable = false
+            }
+        }
         release {
+            // Permanent fix:
+            // - Enable full R8 optimization (code + resources)
+            // - Do NOT use experimental packageScope on androidx.** only
+            //   (that was optimizing Room/WorkManager/SplashScreen without a safe
+            //   full-app keep configuration and crashed on cold start)
+            // - Keep rules live in src/main/keepRules/*.keep (AGP 9.3+ source set)
+            signingConfig = signingConfigs.getByName("release")
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
     }

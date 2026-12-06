@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Prevent resource shrinking from stripping SDP/SSP dimens and splash assets. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@dimen/_*sdp,@dimen/_*ssp,@drawable/ic_splash_logo,@drawable/ic_launcher_foreground,@mipmap/ic_launcher,@mipmap/ic_launcher_round" />

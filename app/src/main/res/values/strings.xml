@@ -6,16 +6,11 @@
 
     <!-- Home -->
     <string name="total_profit">Total Profit</string>
-    <string name="sample_total_profit">Rs. 45,000</string>
     <string name="financial_overview">Financial Overview</string>
     <string name="total_sales">Total Sales</string>
     <string name="received_amount">Received Amount</string>
     <string name="pending_payments">Pending Payments</string>
     <string name="total_purchases">Total Purchases</string>
-    <string name="sample_total_sales">Rs. 85,000</string>
-    <string name="sample_received_amount">Rs. 65,000</string>
-    <string name="sample_pending_payments">Rs. 20,000</string>
-    <string name="sample_total_purchases">Rs. 40,000</string>
     <string name="recent_sales">Recent Sales</string>
     <string name="view_all">View All</string>
     <string name="status_pending">Pending</string>

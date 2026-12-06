@@ -9,10 +9,6 @@ import com.example.khata.data.local.dao.SaleDao
 import com.example.khata.data.local.entity.PurchaseEntity
 import com.example.khata.data.local.entity.PurchaseItemEntity
 import com.example.khata.data.local.entity.SaleEntity
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import java.util.Calendar
 
 @Database(
     entities = [
@@ -43,105 +39,6 @@ abstract class KhataDatabase : RoomDatabase() {
             return Room.databaseBuilder(context, KhataDatabase::class.java, DB_NAME)
                 .addMigrations(Migrations.MIGRATION_1_2)
                 .build()
-        }
-
-        suspend fun seedIfEmpty(database: KhataDatabase) {
-            if (database.saleDao().count() > 0 || database.purchaseDao().count() > 0) return
-
-            fun daysAgo(days: Int): Long {
-                val c = Calendar.getInstance()
-                c.add(Calendar.DAY_OF_YEAR, -days)
-                return c.timeInMillis
-            }
-
-            val now = System.currentTimeMillis()
-            database.saleDao().insert(
-                SaleEntity(
-                    customerName = "Ayesha",
-                    itemsDescription = "Embroidered lawn suit",
-                    totalCost = 5_000L,
-                    sellingPrice = 8_000L,
-                    receivedAmount = 5_000L,
-                    remainingAmount = 3_000L,
-                    profit = 3_000L,
-                    createdAt = daysAgo(1),
-                    updatedAt = now
-                )
-            )
-            database.saleDao().insert(
-                SaleEntity(
-                    customerName = "Fatima",
-                    itemsDescription = "Khaddar 3-piece suit",
-                    totalCost = 8_000L,
-                    sellingPrice = 12_000L,
-                    receivedAmount = 12_000L,
-                    remainingAmount = 0L,
-                    profit = 4_000L,
-                    createdAt = daysAgo(2),
-                    updatedAt = now
-                )
-            )
-            database.saleDao().insert(
-                SaleEntity(
-                    customerName = "Sana",
-                    itemsDescription = "Cotton printed dress",
-                    totalCost = 4_500L,
-                    sellingPrice = 6_500L,
-                    receivedAmount = 2_500L,
-                    remainingAmount = 4_000L,
-                    profit = 2_000L,
-                    createdAt = daysAgo(3),
-                    updatedAt = now
-                )
-            )
-
-            val purchase1Id = database.purchaseDao().insertPurchase(
-                PurchaseEntity(
-                    title = "Purchase #001",
-                    createdAt = daysAgo(4),
-                    updatedAt = now
-                )
-            )
-            database.purchaseDao().insertItems(
-                listOf(
-                    com.example.khata.data.local.entity.PurchaseItemEntity(
-                        purchaseId = purchase1Id,
-                        name = "Khaddad Suit",
-                        quantity = 10,
-                        totalPrice = 23_000L
-                    ),
-                    com.example.khata.data.local.entity.PurchaseItemEntity(
-                        purchaseId = purchase1Id,
-                        name = "Lawn",
-                        quantity = 5,
-                        totalPrice = 9_000L
-                    )
-                )
-            )
-
-            val purchase2Id = database.purchaseDao().insertPurchase(
-                PurchaseEntity(
-                    title = "Purchase #002",
-                    createdAt = daysAgo(6),
-                    updatedAt = now
-                )
-            )
-            database.purchaseDao().insertItems(
-                listOf(
-                    com.example.khata.data.local.entity.PurchaseItemEntity(
-                        purchaseId = purchase2Id,
-                        name = "Cotton",
-                        quantity = 8,
-                        totalPrice = 16_000L
-                    )
-                )
-            )
-        }
-
-        fun seedInBackground(database: KhataDatabase, scope: CoroutineScope) {
-            scope.launch(Dispatchers.IO) {
-                seedIfEmpty(database)
-            }
         }
     }
 }
